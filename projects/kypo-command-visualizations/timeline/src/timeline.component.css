@@ -1,0 +1,66 @@
+.selection-container {
+  padding-left: 50px;
+  padding-top: 50px;
+}
+
+.selection-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  max-width: 300px;
+}
+
+.no-commands-content {
+  display: flex;
+  justify-content: center;
+  color: rgba(0,0,0,.54);
+}
+
+.timeline-content {
+  display: block;
+  justify-content: center;
+}
+
+mgl-timeline-entry-dot {
+  background-color: lightblue;
+}
+
+mgl-timeline-entry-side {
+  text-align: start !important;
+  padding-top: 15px;
+}
+
+.even-time {
+  padding-left: 55px !important;
+}
+
+.odd-time {
+  left: -15% !important;
+}
+
+:host {
+  width: 100%;
+}
+
+.resource-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.resource-title {
+  font-size: 16px;
+}
+
+.resource-subtitle {
+  font-size: 14px;
+}
+
+.mat-select-panel mat-option.mat-option {
+  height: unset;
+}
+
+.mat-option-text.mat-option-text {
+  white-space: normal;
+}
