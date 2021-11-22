@@ -1,0 +1,14 @@
+{
+  "name": "@muni-kypo-crp/command-visualizations",
+  "version": "12.0.0",
+  "peerDependencies": {
+    "@angular/common": "~12.2.5",
+    "@angular/core": "~12.2.5",
+    "@angular/material": "^12.2.5"
+  },
+  "dependencies": {
+    "tslib": "^2.0.0"
+  },
+  "optionalDependencies": {
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "../../../node_modules/ng-packagr/ng-package.schema.json",
+  "dest": "../../../dist/kypo-command-visualizations",
+  "lib": {
+    "entryFile": "src/public_api.ts",
+    "umdModuleIds": {
+      "@sentinel/components/table": "sentinel.components.table",
+      "@sentinel/components/resource-selector": "sentinel.components.resource-selector"
+    }
+  }
+}

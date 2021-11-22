@@ -1,0 +1,16 @@
+{
+  "/kypo-rest-training/api/v1/visualizations/commands/training-runs/:trainingRunIds": "/commands",
+  "/kypo-rest-training/api/v1/visualizations/commands/correct?runIds=:trainingRunIds": "/correct_commands",
+  "/kypo-rest-training/api/v1/visualizations/commands/training-instances/:id/aggregated?runIds=:trainingRunIds&correct=:true": "/correct_commands",
+  "/kypo-rest-training/api/v1/visualizations/commands/incorrect?runIds=:trainingRunIds&mistakeTypes=:mistakeTypes": "/error_commands",
+
+  "/kypo-rest-training/api/v1/visualizations/graphs/summary/training-instances/:id": "/summary_graph",
+  "/kypo-rest-training/api/v1/visualizations/graphs/reference/training-instances/:id": "/reference_graph",
+  "/kypo-rest-training/api/v1/visualizations/graphs/trainee/training-runs/:id": "/trainee_graph",
+
+  "/kypo-rest-training/api/v1/levels/sandboxes/:id": "/levels",
+
+  "/kypo-rest-training/api/v1/visualizations/training-instances/:id/training-runs": "/trainees",
+  "/kypo-rest-training/api/v1/trainees/sandboxes/:id": "/trainees",
+  "/kypo-rest-training/api/v1/trainees/training-definitions/:id/training-instances/:id/sandboxes/:id": "/trainees"
+}

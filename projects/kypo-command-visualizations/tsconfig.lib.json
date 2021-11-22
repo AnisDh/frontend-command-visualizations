@@ -1,0 +1,31 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../out-tsc/lib",
+    "target": "es2018",
+    "declaration": true,
+    "inlineSources": true,
+    "types": [],
+    "lib": [
+      "dom",
+      "es2018"
+    ],
+    "paths": {
+      "@muni-kypo-crp/command-visualizations/mistake": ["./mistake/src/public_api.ts"],
+      "@muni-kypo-crp/command-visualizations/reference-graph": ["./reference-graph/src/public_api.ts"],
+      "@muni-kypo-crp/command-visualizations/summary-graph": ["./summary-graph/src/public_api.ts"],
+      "@muni-kypo-crp/command-visualizations/timeline": ["./timeline/src/public_api.ts"],
+      "@muni-kypo-crp/command-visualizations/trainee-graph": ["./trainee-graph/src/public_api.ts"],
+      "@muni-kypo-crp/command-visualizations/internal": ["./internal/src/public_api.ts"]
+    }
+  },
+  "angularCompilerOptions": {
+    "skipTemplateCodegen": true,
+    "strictMetadataEmit": true,
+    "enableResourceInlining": true
+  },
+  "exclude": [
+    "test.ts",
+    "**/*.spec.ts"
+  ]
+}
