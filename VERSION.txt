@@ -1,1 +1,2 @@
+12.0.1 Command analysis visualizations
 12.0.0 Refactored command analysis visualization
