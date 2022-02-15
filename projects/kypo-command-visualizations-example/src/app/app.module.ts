@@ -4,10 +4,10 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { SentinelAuthGuardWithLogin, SentinelNegativeAuthGuard } from '@sentinel/auth/guards';
-import { SentinelLayout1Module } from '@sentinel/layout';
 import { SentinelAuthModule } from '@sentinel/auth';
 import { environment } from '../environments/environment';
 import { HttpClientModule } from '@angular/common/http';
+import { SentinelLayout1Module } from '@sentinel/layout/layout1';
 
 @NgModule({
   declarations: [AppComponent],

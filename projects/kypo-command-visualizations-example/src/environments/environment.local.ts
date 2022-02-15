@@ -36,7 +36,7 @@ export const environment = {
         backgroundColor: '#002776',
         oidcConfig: {
           issuer: 'https://172.19.0.22:8443/csirtmu-dummy-issuer-server/',
-          clientId: '9333e00b-b413-42ca-9aab-65cd2709dfdf',
+          clientId: 'b6944cee-288c-4a38-891f-bc43c35e468b',
           redirectUri: HOME_URL,
           scope: 'openid email profile',
           logoutUrl: 'https://172.19.0.22/csirtmu-dummy-issuer-server/endsession',
