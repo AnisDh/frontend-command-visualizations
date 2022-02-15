@@ -1,2 +1,3 @@
+13.0.0 Update to Angular 13 and CI/CD update
 12.0.1 Command analysis visualizations
 12.0.0 Refactored command analysis visualization
