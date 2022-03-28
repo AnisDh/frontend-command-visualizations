@@ -1,3 +1,7 @@
+### 13.0.1 Add support to get reference graph by training definition ID.
+* b08f100 -- [CI/CD] Update packages.json version based on GitLab tag.
+* 5f15418 -- Merge branch '4-export-graph-model' into 'master'
+* 94bc8cb -- Resolve "Export graph model"
 ### 13.0.0 Update to Angular 13 and CI/CD update
 * 96d9c19 -- [CI/CD] Update packages.json version based on GitLab tag.
 * 7223b0f -- Merge branch '3-update-to-angular-13' into 'master'
