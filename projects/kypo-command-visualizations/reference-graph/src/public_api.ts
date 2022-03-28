@@ -4,4 +4,4 @@
 export * from './reference-graph.module';
 export * from './reference-graph.component';
 export * from './service/reference-graph.service';
-export * from './api/reference-graph-api.service';
+export * from './model/graph';
