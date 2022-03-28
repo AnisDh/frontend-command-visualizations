@@ -2,6 +2,8 @@ import { Component, Input, OnInit } from '@angular/core';
 import { Graphviz, graphviz } from 'd3-graphviz';
 import { ReferenceGraphService } from './service/reference-graph.service';
 import { tap } from 'rxjs/operators';
+import { Observable } from 'rxjs';
+import { Graph } from './model/graph';
 
 @Component({
   selector: 'kypo-reference-graph',
@@ -9,6 +11,7 @@ import { tap } from 'rxjs/operators';
   styleUrls: ['./reference-graph.component.css'],
 })
 export class ReferenceGraphComponent implements OnInit {
+  @Input() trainingDefinitionId: number;
   @Input() trainingInstanceId: number;
   @Input() trainingRunId: number;
   public hasError = false;
@@ -17,9 +20,14 @@ export class ReferenceGraphComponent implements OnInit {
   constructor(private graphService: ReferenceGraphService) {}
 
   ngOnInit(): void {
-    const referenceGraphResponse = this.trainingInstanceId
-      ? this.graphService.getReferenceGraph(this.trainingInstanceId)
-      : this.graphService.getTraineeReferenceGraph(this.trainingRunId);
+    let referenceGraphResponse: Observable<Graph>;
+    if (this.trainingDefinitionId) {
+      referenceGraphResponse = this.graphService.getReferenceGraphByDefinitionId(this.trainingDefinitionId);
+    } else {
+      referenceGraphResponse = this.trainingInstanceId
+        ? this.graphService.getReferenceGraph(this.trainingInstanceId)
+        : this.graphService.getTraineeReferenceGraph(this.trainingRunId);
+    }
     referenceGraphResponse
       .pipe(
         tap(

@@ -12,7 +12,15 @@ export class ReferenceGraphService {
    * @param instanceId training instance id
    */
   getReferenceGraph(instanceId: number): Observable<Graph> {
-    return this.referenceGraphApiService.getReferenceGraph(instanceId);
+    return this.referenceGraphApiService.getReferenceGraphByInstanceId(instanceId);
+  }
+
+  /**
+   * Retrieves reference graph for organizer view
+   * @param trainingDefinitionId training definition id
+   */
+  getReferenceGraphByDefinitionId(trainingDefinitionId: number): Observable<Graph> {
+    return this.referenceGraphApiService.getReferenceGraphByDefinitionId(trainingDefinitionId);
   }
 
   /**

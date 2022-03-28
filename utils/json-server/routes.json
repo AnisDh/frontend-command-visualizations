@@ -6,6 +6,7 @@
 
   "/kypo-rest-training/api/v1/visualizations/graphs/summary/training-instances/:id": "/summary_graph",
   "/kypo-rest-training/api/v1/visualizations/graphs/reference/training-instances/:id": "/reference_graph",
+  "/kypo-rest-training/api/v1/visualizations/graphs/reference/training-runs/:id": "/trainee_reference_graph",
   "/kypo-rest-training/api/v1/visualizations/graphs/trainee/training-runs/:id": "/trainee_graph",
 
   "/kypo-rest-training/api/v1/levels/sandboxes/:id": "/levels",
