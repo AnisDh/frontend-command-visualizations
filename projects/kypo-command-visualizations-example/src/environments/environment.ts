@@ -33,7 +33,7 @@ export const environment = {
         textColor: 'white',
         backgroundColor: '#002776',
         oidcConfig: {
-          issuer: 'https://172.19.0.22:8443/csirtmu-dummy-issuer-server/',
+          issuer: 'https://172.19.0.22:443/csirtmu-dummy-issuer-server/',
           clientId: '48e0ea31-dc14-4888-a915-2be4eee60814',
           redirectUri: HOME_URL,
           scope: 'openid email profile',

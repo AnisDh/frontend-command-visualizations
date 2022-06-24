@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormBuilder } from '@angular/forms';
+import { UntypedFormBuilder } from '@angular/forms';
 import { TimelineCommandService } from './service/timeline-command.service';
 import { Command } from './model/command';
 import { TrainingRun } from './model/training-run';
@@ -23,7 +23,7 @@ export class TimelineComponent implements OnInit {
   private selectedTrainingRunSubject$: BehaviorSubject<number> = new BehaviorSubject(null);
   selectedTrainingRun$: Observable<number> = this.selectedTrainingRunSubject$.asObservable();
 
-  constructor(private commandService: TimelineCommandService, public fb: FormBuilder) {}
+  constructor(private commandService: TimelineCommandService, public fb: UntypedFormBuilder) {}
 
   ngOnInit(): void {
     this.commands$ = this.commandService.commands$;
