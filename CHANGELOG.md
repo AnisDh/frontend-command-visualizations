@@ -1,3 +1,7 @@
+### 14.0.0 Update to Angular 14.
+* 0a21b94 -- [CI/CD] Update packages.json version based on GitLab tag.
+* 441de5d -- Merge branch '5-update-to-angular-14' into 'master'
+* 3211361 -- Resolve "Update to Angular 14"
 ### 13.0.1 Add support to get reference graph by training definition ID.
 * b08f100 -- [CI/CD] Update packages.json version based on GitLab tag.
 * 5f15418 -- Merge branch '4-export-graph-model' into 'master'
