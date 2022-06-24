@@ -1,3 +1,4 @@
+14.0.0 Update to Angular 14.
 13.0.1 Add support to get reference graph by training definition ID.
 13.0.0 Update to Angular 13 and CI/CD update
 12.0.1 Command analysis visualizations

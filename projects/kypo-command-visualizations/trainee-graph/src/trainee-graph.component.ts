@@ -1,7 +1,7 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { Graphviz, graphviz } from 'd3-graphviz';
 import { TraineeGraphService } from './service/trainee-graph.service';
-import { FormBuilder } from '@angular/forms';
+import { UntypedFormBuilder } from '@angular/forms';
 import { take, takeWhile, tap } from 'rxjs/operators';
 import { TrainingRun } from './model/training-run';
 import { BehaviorSubject, Observable } from 'rxjs';
@@ -26,7 +26,7 @@ export class TraineeGraphComponent implements OnInit, OnDestroy {
   traineeGraph$: Observable<Graph>;
   trainingRuns$: Observable<TrainingRun[]>;
 
-  constructor(private graphService: TraineeGraphService, public fb: FormBuilder) {}
+  constructor(private graphService: TraineeGraphService, public fb: UntypedFormBuilder) {}
 
   ngOnInit(): void {
     this.selectedTrainingRun$ = this.graphService.selectedTrainingRun$;

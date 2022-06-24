@@ -74,8 +74,7 @@
               "projects/kypo-command-visualizations-example/src/styles.css"
             ],
             "scripts": [
-              "node_modules/jquery/dist/jquery.min.js",
-              "node_modules/chart.js/dist/Chart.js"
+              "node_modules/jquery/dist/jquery.min.js"
             ],
             "vendorChunk": true,
             "extractLicenses": false,
@@ -152,17 +151,16 @@
         "test": {
           "builder": "@angular-devkit/build-angular:karma",
           "options": {
-            "main": "src/test.ts",
-            "polyfills": "src/polyfills.ts",
-            "tsConfig": "tsconfig.spec.json",
-            "karmaConfig": "karma.conf.js",
+            "main": "projects/kypo-command-visualizations-example/src/test.ts",
+            "polyfills": "projects/kypo-command-visualizations-example/src/polyfills.ts",
+            "tsConfig": "projects/kypo-command-visualizations-example/tsconfig.spec.json",
+            "karmaConfig": "projects/kypo-command-visualizations-example/karma.conf.js",
             "assets": [
-              "src/favicon.ico",
-              "src/assets"
+              "projects/kypo-command-visualizations-example/src/favicon.ico"
             ],
             "styles": [
               "./node_modules/@angular/material/prebuilt-themes/indigo-pink.css",
-              "src/styles.css"
+              "projects/kypo-command-visualizations-example/src/styles.css"
             ],
             "scripts": []
           }
@@ -190,6 +188,5 @@
         }
       }
     }
-  },
-  "defaultProject": "kypo-command-visualizations"
+  }
 }
