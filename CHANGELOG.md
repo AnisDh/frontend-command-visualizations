@@ -1,3 +1,7 @@
+### 14.1.0 Remove elastic search service url from config
+* dbfaa06 -- [CI/CD] Update packages.json version based on GitLab tag.
+* df28b8a -- Merge branch '6-remove-elasticsearch-from-config' into 'master'
+* 244f162 -- Resolve "Remove elasticSearch from config"
 ### 14.0.0 Update to Angular 14.
 * 0a21b94 -- [CI/CD] Update packages.json version based on GitLab tag.
 * 441de5d -- Merge branch '5-update-to-angular-14' into 'master'
