@@ -3,5 +3,4 @@
  */
 export class CommandVisualizationConfig {
   trainingBasePath: string;
-  elasticSearchBasePath: string;
 }
