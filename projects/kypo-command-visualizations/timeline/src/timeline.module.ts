@@ -4,18 +4,24 @@ import { TimelineComponent } from './timeline.component';
 import { MglTimelineModule } from 'angular-mgl-timeline';
 import { ReactiveFormsModule } from '@angular/forms';
 import { TimelineCommandService } from './service/timeline-command.service';
-import { TimelineCommandApiService } from './api/timeline-command-api.service';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSelectModule } from '@angular/material/select';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { CommandVisualizationConfig } from '@muni-kypo-crp/command-visualizations/internal';
 import { VisualizationConfigService } from '@muni-kypo-crp/command-visualizations/internal';
+import { TimelineCommandApiConcreteService } from './api/timeline-command-api.concrete.service';
+import { CommandApiConcreteService } from './api/command-api.concrete.service';
 
 @NgModule({
   declarations: [TimelineComponent],
   imports: [CommonModule, MglTimelineModule, ReactiveFormsModule, MatButtonModule, MatSelectModule, MatCheckboxModule],
   exports: [TimelineComponent],
-  providers: [TimelineCommandService, TimelineCommandApiService, VisualizationConfigService],
+  providers: [
+    TimelineCommandService,
+    VisualizationConfigService,
+    TimelineCommandApiConcreteService,
+    CommandApiConcreteService,
+  ],
 })
 export class TimelineModule {
   static forRoot(config: CommandVisualizationConfig): ModuleWithProviders<TimelineModule> {

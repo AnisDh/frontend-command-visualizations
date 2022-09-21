@@ -1197,6 +1197,32 @@ module.exports = function() {
     levels: {
 
     },
+    traineesPaginated: {
+      "content" : [ {
+        "id" : 1,
+        "start_time" : "2022-09-19T14:51:21.389109Z",
+        "end_time" : "2022-09-30T09:40:49Z",
+        "state" : "RUNNING",
+        "sandbox_instance_ref_id" : 18,
+        "participant_ref" : {
+          "iss" : "https://172.19.0.22:443/csirtmu-dummy-issuer-server/",
+          "picture" : "iVBORw0KGgoAAAANSUhEUgAAAEsAAABLCAYAAAA4TnrqAAACKUlEQVR4Xu3YsWkAQRBDURflxP24/xZsx19M8K1IsAcvWRghpffx9f35819/38cabjCqYxZZwA1GdcwiC7jBqI5ZZAE3GNUxiyzgBqM6ZpEF3GBUxyyygBuM6phFFnCDUR2zyAJuMKpjFlnADUZ1zCILuMGojllkATcY1TGLLOAGozpmkQXcYFTHLLKAG4wIe27x8Nzi4bnFw3OLh+cWD88tHp5bPDy3eHhu8fDc4uG5xcNzi4fnFg/PLR6eWzwY/N+zgBuMeDBYZAE3GPFgsMgCbjDiwWCRBdxgxIPBIgu4wYgHg0UWcIMRDwaLLOAGIx4MFlnADUY8GCyygBuMeDBYZAE3GPFgsMgCbjDiwWCRBdxgxIPBIgu4wYgHg0UWcIMRDwaLLOAGoxrMsAXcYFTHLLKAG4zqmEUWcINRHbPIAm4wqmMWWcANRnXMIgu4waiOWWQBNxjVMYss4AajOmaRBdxgVMcssoAbjOqYRRZwg1Eds8gCbjCqYxZZwA1GdcwiC7jBqI5ZZAE3GNUxixjMMphlMMuojlnEYJbBLINZRnXMIgazDGYZzDKqYxYxmGUwy2CWUR2ziMEsg1kGs4zqmEUMZhnMMphlVMcsYjDLYJbBLKM6ZhGDWQazDGYZ1TGLGMwymGUwy6iOWcRglsEsg1lGdcwiBrMMZhnMMqpjFjGYZTDLYJZRHbOIwSyDWQazjOqYRQxmGcwymGVUxyxiMMtglsEs4xeVA1bN5nvCPAAAAABJRU5ErkJggg==",
+          "mail" : "\"kypo-admin@example.com\"",
+          "user_ref_id" : 1,
+          "sub" : "kypo-admin",
+          "full_name" : "\"Demo Admin\"",
+          "given_name" : "Demo",
+          "family_name" : "Admin"
+        }
+      } ],
+      "pagination" : {
+        "number" : 0,
+        "size" : 20,
+        "number_of_elements" : 1,
+        "total_elements" : 1,
+        "total_pages" : 1
+      }
+    },
     trainees:
       [
         {

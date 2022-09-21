@@ -6,6 +6,9 @@ import { CommandVisualizationConfig } from '../model/command-visualization-confi
  */
 @Injectable()
 export class VisualizationConfigService {
+  readonly TIMELINE_EXTENSION: string = '';
+  readonly COMMANDS_EXTENSION: string = '/all';
+
   /**
    * Config provided by client
    */
