@@ -1,3 +1,7 @@
+### 14.2.0 Make command timeline more generic for use with multiple endpoints.
+* bd3c883 -- [CI/CD] Update packages.json version based on GitLab tag.
+* 111eba8 -- Merge branch '7-make-timeline-visualization-more-generic' into 'master'
+* b94909f -- Resolve "Make timeline visualization more generic"
 ### 14.1.0 Remove elastic search service url from config
 * dbfaa06 -- [CI/CD] Update packages.json version based on GitLab tag.
 * df28b8a -- Merge branch '6-remove-elasticsearch-from-config' into 'master'
