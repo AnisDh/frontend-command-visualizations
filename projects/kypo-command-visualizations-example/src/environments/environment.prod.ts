@@ -18,6 +18,7 @@ export const environment = {
   sessionChecksEnabled: false,
   commandVisualizationConfig: {
     trainingBasePath: 'https://172.19.0.22/kypo-rest-training/api/v1/',
+    adaptiveBasePath: 'https://172.19.0.22/kypo-adaptive-training/api/v1/',
   },
   authConfig: {
     guardMainPageRedirect: 'visualizations',

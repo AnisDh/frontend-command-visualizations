@@ -18,6 +18,7 @@ export const environment = {
   sessionChecksEnabled: false,
   commandVisualizationConfig: {
     trainingBasePath: 'https://172.19.0.22/kypo-rest-training/api/v1/',
+    adaptiveBasePath: 'https://172.19.0.22/kypo-adaptive-training/api/v1/',
   },
   authConfig: {
     guardMainPageRedirect: 'visualizations',
@@ -33,7 +34,7 @@ export const environment = {
         backgroundColor: '#002776',
         oidcConfig: {
           issuer: 'https://172.19.0.22:443/csirtmu-dummy-issuer-server/',
-          clientId: '48e0ea31-dc14-4888-a915-2be4eee60814',
+          clientId: 'nYIMhUzEEisLBVADUpEmzFwgGLvvPEPKQpQK',
           redirectUri: HOME_URL,
           scope: 'openid email profile',
           logoutUrl: 'https://172.19.0.22/csirtmu-dummy-issuer-server/endsession',

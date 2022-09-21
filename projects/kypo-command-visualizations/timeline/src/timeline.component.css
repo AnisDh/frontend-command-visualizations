@@ -8,6 +8,7 @@
   flex-direction: column;
   justify-content: space-between;
   max-width: 300px;
+  padding-bottom: 20px;
 }
 
 .no-commands-content {
@@ -17,8 +18,7 @@
 }
 
 .timeline-content {
-  display: block;
-  justify-content: center;
+  padding-left: calc(35%);
 }
 
 mgl-timeline-entry-dot {
@@ -30,8 +30,24 @@ mgl-timeline-entry-side {
   padding-top: 15px;
 }
 
-.even-time {
-  padding-left: 55px !important;
+mgl-timeline-entry.alternate {
+  margin-left: calc(10%) !important;
+}
+
+mgl-timeline-entry-side.alternate {
+  left: -20%;
+}
+
+::ng-deep mgl-timeline-entry .mgl-timeline-entry-card {
+  margin-left: 5px;
+}
+
+::ng-deep mgl-timeline div.mgl-timeline-line {
+  left: 10%;
+}
+
+.time {
+  margin-left: calc(-5%);
 }
 
 .odd-time {
@@ -63,4 +79,23 @@ mgl-timeline-entry-side {
 
 .mat-option-text.mat-option-text {
   white-space: normal;
+}
+
+@media only screen and (max-width: 1544px) {
+  .time {
+    margin-left: calc(-10%) !important;
+  }
+}
+
+@media only screen and (max-width: 1337px) {
+  .time {
+    margin-left: calc(-15%) !important;
+  }
+  ::ng-deep .mgl-timeline-line {
+    left: calc(8%) !important;
+  }
+
+  mgl-timeline-entry-side.mobile {
+    display: block;
+  }
 }

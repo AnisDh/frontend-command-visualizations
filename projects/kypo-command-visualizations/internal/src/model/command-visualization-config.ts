@@ -3,4 +3,5 @@
  */
 export class CommandVisualizationConfig {
   trainingBasePath: string;
+  adaptiveBasePath: string;
 }

@@ -5,6 +5,7 @@ import { Command } from './model/command';
 import { TrainingRun } from './model/training-run';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { take } from 'rxjs/operators';
+import { OffsetPaginationEvent } from '@sentinel/common';
 
 @Component({
   selector: 'kypo-timeline',
@@ -12,10 +13,12 @@ import { take } from 'rxjs/operators';
   styleUrls: ['./timeline.component.css'],
 })
 export class TimelineComponent implements OnInit {
+  readonly SIZE = 50;
+
   @Input() trainingInstanceId: number;
   @Input() trainingRunId: number;
-
-  size = 50;
+  @Input() isStandalone: boolean;
+  @Input() isAdaptive: boolean;
 
   commands$: Observable<Command[]>;
   trainingRuns$: Observable<TrainingRun[]>;
@@ -23,24 +26,39 @@ export class TimelineComponent implements OnInit {
   private selectedTrainingRunSubject$: BehaviorSubject<number> = new BehaviorSubject(null);
   selectedTrainingRun$: Observable<number> = this.selectedTrainingRunSubject$.asObservable();
 
-  constructor(private commandService: TimelineCommandService, public fb: UntypedFormBuilder) {}
+  constructor(private timelineCommandService: TimelineCommandService, public fb: UntypedFormBuilder) {}
 
   ngOnInit(): void {
-    this.commands$ = this.commandService.commands$;
-    this.trainingRuns$ = this.commandService.trainingRuns$;
-    this.selectedTrainingRun$ = this.commandService.selectedTrainingRun$;
+    const initialPagination = new OffsetPaginationEvent(0, Number.MAX_SAFE_INTEGER, '', '');
+    this.commands$ = this.timelineCommandService.commands$;
+    this.trainingRuns$ = this.timelineCommandService.trainingRuns$;
+    this.selectedTrainingRun$ = this.timelineCommandService.selectedTrainingRun$;
     if (this.trainingRunId) {
-      this.commandService.getCommandsByTrainingRun(this.trainingRunId).subscribe();
+      this.timelineCommandService
+        .getCommandsByTrainingRun(this.trainingRunId, this.isStandalone, this.isAdaptive)
+        .pipe(take(1))
+        .subscribe();
     } else {
-      this.commandService.getTrainingRunsOfTrainingInstance(this.trainingInstanceId).pipe(take(1)).subscribe();
+      this.timelineCommandService
+        .getTrainingRunsOfTrainingInstance(
+          this.trainingInstanceId,
+          this.isStandalone,
+          this.isAdaptive,
+          initialPagination
+        )
+        .pipe(take(1))
+        .subscribe();
     }
   }
 
   onTraineeSelect(event): void {
-    this.commandService.setSelectedTrainee(event.value);
+    this.timelineCommandService.setSelectedTrainee(event.value);
   }
 
   onSubmit(): void {
-    this.commandService.getCommandsByTrainingRun(this.commandService.getSelectedTrainee()).pipe(take(1)).subscribe();
+    this.timelineCommandService
+      .getCommandsByTrainingRun(this.timelineCommandService.getSelectedTrainee(), this.isStandalone, this.isAdaptive)
+      .pipe(take(1))
+      .subscribe();
   }
 }

@@ -1,37 +1,65 @@
-import { HttpClient } from '@angular/common/http';
-import { Command } from '../model/command';
 import { Observable } from 'rxjs';
+import { Command } from '../model/command';
+import { TrainingRun } from '../model/training-run';
+import { CommandDTO } from './dto/command-dto';
 import { map } from 'rxjs/operators';
 import { CommandMapper } from './mappers/command-mapper';
-import { CommandDTO } from './dto/command-dto';
-import { Injectable } from '@angular/core';
-import { VisualizationConfigService } from '@muni-kypo-crp/command-visualizations/internal';
-import { TrainingRunDTO } from './dto/training-run-dto';
-import { TrainingRun } from '../model/training-run';
+import { HttpClient } from '@angular/common/http';
+import { PaginationParams, VisualizationConfigService } from '@muni-kypo-crp/command-visualizations/internal';
 import { TrainingRunMapper } from './mappers/training-run-mapper';
+import { OffsetPaginationEvent } from '@sentinel/common';
+import { TrainingRunRestResource } from './dto/training-run-rest-resource';
+import { TrainingRunDTO } from './dto/training-run-dto';
 
-@Injectable()
-export class TimelineCommandApiService {
-  private readonly visualizationsEndpoint = `${this.configService.config.trainingBasePath}visualizations`;
+export abstract class TimelineCommandApiService {
+  protected readonly _visualizationsEndpoint = `${this._configService.config.trainingBasePath}visualizations`;
+  protected readonly _adaptiveVisualizationsEndpoint = `${this._configService.config.adaptiveBasePath}visualizations`;
+  protected readonly _instanceEndpoint = `${this._configService.config.trainingBasePath}training-instances`;
+  protected readonly _adaptiveInstanceEndpoint = `${this._configService.config.adaptiveBasePath}training-instances`;
 
-  constructor(private http: HttpClient, private configService: VisualizationConfigService) {}
+  constructor(
+    private _http: HttpClient,
+    private _configService: VisualizationConfigService,
+    private endpointUri: string
+  ) {}
 
   /**
    * Sends https request to retrieve all commands for given sandbox id.
    * @param runId training run id of trainee
+   * @param isAdaptive set to true if the endpoint should use adaptive training service
    */
-  getCommandsByTrainingRun(runId: number): Observable<Command[]> {
-    return this.http
-      .get<CommandDTO[]>(`${this.visualizationsEndpoint}/commands/training-runs/${runId}`)
+  getCommandsByTrainingRun(runId: number, isAdaptive: boolean): Observable<Command[]> {
+    const baseUrl = isAdaptive ? this._adaptiveVisualizationsEndpoint : this._visualizationsEndpoint;
+    return this._http
+      .get<CommandDTO[]>(`${baseUrl}/commands/training-runs/${runId}${this.endpointUri}`)
       .pipe(map((response) => CommandMapper.fromDTOs(response)));
   }
 
   /**
-   * Sends http request to retrieve all trainees - their sandbox ids in training
+   * Sends http request to retrieve all training runs of a given training instance
+   * @param instanceId instance ID
    */
-  getTrainingRunsOfTrainingInstance(instanceId: number): Observable<TrainingRun[]> {
-    return this.http
-      .get<TrainingRunDTO[]>(`${this.visualizationsEndpoint}/training-instances/${instanceId}/training-runs`)
+  getTrainingRunsOfVisualization(instanceId: number): Observable<TrainingRun[]> {
+    return this._http
+      .get<TrainingRunDTO[]>(`${this._visualizationsEndpoint}/training-instances/${instanceId}/training-runs`)
       .pipe(map((response) => TrainingRunMapper.fromDTOs(response)));
+  }
+
+  /**
+   * Sends http request to retrieve all training runs of a given training instance
+   * @param instanceId id of associated training instance
+   * @param isAdaptive set to true if the endpoint should use adaptive training service
+   * @param pagination requested pagination
+   */
+  getTrainingRunsOfTrainingInstance(
+    instanceId: number,
+    isAdaptive: boolean,
+    pagination: OffsetPaginationEvent
+  ): Observable<TrainingRun[]> {
+    const params = PaginationParams.forJavaAPI(pagination);
+    const baseUrl = isAdaptive ? this._adaptiveInstanceEndpoint : this._instanceEndpoint;
+    return this._http
+      .get<TrainingRunRestResource>(`${baseUrl}/${instanceId}/training-runs`, { params })
+      .pipe(map((response) => TrainingRunMapper.fromDTOs(response.content)));
   }
 }
