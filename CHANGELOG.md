@@ -1,3 +1,7 @@
+### 14.2.1 Fix command timeline encapsulation.
+* d33d4dc -- [CI/CD] Update packages.json version based on GitLab tag.
+* 30f6658 -- Merge branch 'fix-timeline-encapsulation' into 'master'
+* 6b31961 -- Fix encapsulation of timeline component
 ### 14.2.0 Make command timeline more generic for use with multiple endpoints.
 * bd3c883 -- [CI/CD] Update packages.json version based on GitLab tag.
 * 111eba8 -- Merge branch '7-make-timeline-visualization-more-generic' into 'master'
