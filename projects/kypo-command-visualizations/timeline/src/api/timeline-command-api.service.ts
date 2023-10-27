@@ -7,9 +7,9 @@ import { CommandMapper } from './mappers/command-mapper';
 import { HttpClient } from '@angular/common/http';
 import { PaginationParams, VisualizationConfigService } from '@muni-kypo-crp/command-visualizations/internal';
 import { TrainingRunMapper } from './mappers/training-run-mapper';
-import { OffsetPaginationEvent } from '@sentinel/common';
 import { TrainingRunRestResource } from './dto/training-run-rest-resource';
 import { TrainingRunDTO } from './dto/training-run-dto';
+import { OffsetPaginationEvent } from '@sentinel/common/pagination';
 
 export abstract class TimelineCommandApiService {
   protected readonly _visualizationsEndpoint = `${this._configService.config.trainingBasePath}visualizations`;

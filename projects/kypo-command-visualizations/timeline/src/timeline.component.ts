@@ -5,7 +5,7 @@ import { Command } from './model/command';
 import { TrainingRun } from './model/training-run';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { take } from 'rxjs/operators';
-import { OffsetPaginationEvent } from '@sentinel/common';
+import { OffsetPaginationEvent } from '@sentinel/common/pagination';
 
 @Component({
   selector: 'kypo-timeline',
@@ -29,7 +29,7 @@ export class TimelineComponent implements OnInit {
   constructor(private timelineCommandService: TimelineCommandService, public fb: UntypedFormBuilder) {}
 
   ngOnInit(): void {
-    const initialPagination = new OffsetPaginationEvent(0, Number.MAX_SAFE_INTEGER, '', '');
+    const initialPagination = new OffsetPaginationEvent(0, Number.MAX_SAFE_INTEGER, '', 'asc');
     this.commands$ = this.timelineCommandService.commands$;
     this.trainingRuns$ = this.timelineCommandService.trainingRuns$;
     this.selectedTrainingRun$ = this.timelineCommandService.selectedTrainingRun$;
