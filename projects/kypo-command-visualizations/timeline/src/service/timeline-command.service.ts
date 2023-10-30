@@ -5,7 +5,7 @@ import { TrainingRun } from '../model/training-run';
 import { tap } from 'rxjs/operators';
 import { TimelineCommandApiConcreteService } from '../api/timeline-command-api.concrete.service';
 import { CommandApiConcreteService } from '../api/command-api.concrete.service';
-import { OffsetPaginationEvent } from '@sentinel/common';
+import { OffsetPaginationEvent } from '@sentinel/common/pagination';
 
 @Injectable()
 export class TimelineCommandService {

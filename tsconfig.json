@@ -11,19 +11,32 @@
     "module": "esnext",
     "moduleResolution": "node",
     "importHelpers": true,
-    "target": "es2020",
+    "target": "ES2022",
     "lib": [
       "es2020",
       "dom"
     ],
     "paths": {
-      "@muni-kypo-crp/command-visualizations/mistake": ["./mistake/src/public_api.ts"],
-      "@muni-kypo-crp/command-visualizations/reference-graph": ["./reference-graph/src/public_api.ts"],
-      "@muni-kypo-crp/command-visualizations/summary-graph": ["./summary-graph/src/public_api.ts"],
-      "@muni-kypo-crp/command-visualizations/timeline": ["./timeline/src/public_api.ts"],
-      "@muni-kypo-crp/command-visualizations/trainee-graph": ["./trainee-graph/src/public_api.ts"],
-      "@muni-kypo-crp/command-visualizations/internal": ["./internal/src/public_api.ts"]
-    }
+      "@muni-kypo-crp/command-visualizations/mistake": [
+        "./mistake/src/public_api.ts"
+      ],
+      "@muni-kypo-crp/command-visualizations/reference-graph": [
+        "./reference-graph/src/public_api.ts"
+      ],
+      "@muni-kypo-crp/command-visualizations/summary-graph": [
+        "./summary-graph/src/public_api.ts"
+      ],
+      "@muni-kypo-crp/command-visualizations/timeline": [
+        "./timeline/src/public_api.ts"
+      ],
+      "@muni-kypo-crp/command-visualizations/trainee-graph": [
+        "./trainee-graph/src/public_api.ts"
+      ],
+      "@muni-kypo-crp/command-visualizations/internal": [
+        "./internal/src/public_api.ts"
+      ]
+    },
+    "useDefineForClassFields": false
   },
   "angularCompilerOptions": {
     "fullTemplateTypeCheck": true,

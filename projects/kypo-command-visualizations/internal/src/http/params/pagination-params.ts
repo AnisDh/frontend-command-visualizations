@@ -2,7 +2,7 @@
  * Class transforming requested pagination object to http params into microservice supported format
  */
 import { HttpParams } from '@angular/common/http';
-import { OffsetPaginationEvent } from '@sentinel/common';
+import { OffsetPaginationEvent } from '@sentinel/common/pagination';
 
 export class PaginationParams {
   /**
