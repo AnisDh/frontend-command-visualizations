@@ -1,3 +1,7 @@
+### 15.0.0 Update to Angular 15
+* 1664878 -- [CI/CD] Update packages.json version based on GitLab tag.
+* 1e5fe0e -- Merge branch '8-update-to-angular-15' into 'master'
+* 43324cc -- Update to Angular 15
 ### 14.2.1 Fix command timeline encapsulation.
 * d33d4dc -- [CI/CD] Update packages.json version based on GitLab tag.
 * 30f6658 -- Merge branch 'fix-timeline-encapsulation' into 'master'
