@@ -17,6 +17,7 @@ export class TimelineComponent implements OnInit {
 
   @Input() trainingInstanceId: number;
   @Input() trainingRunId: number;
+  @Input() forbiddenCommands: string[];
   @Input() isStandalone: boolean;
   @Input() isAdaptive: boolean;
 
@@ -34,10 +35,22 @@ export class TimelineComponent implements OnInit {
     this.trainingRuns$ = this.timelineCommandService.trainingRuns$;
     this.selectedTrainingRun$ = this.timelineCommandService.selectedTrainingRun$;
     if (this.trainingRunId) {
-      this.timelineCommandService
-        .getCommandsByTrainingRun(this.trainingRunId, this.isStandalone, this.isAdaptive)
-        .pipe(take(1))
-        .subscribe();
+      if (this.forbiddenCommands) {
+        this.timelineCommandService
+          .getFlaggedForbiddenCommandsByTrainingRun(
+            this.trainingRunId,
+            this.isStandalone,
+            this.isAdaptive,
+            this.forbiddenCommands
+          )
+          .pipe(take(1))
+          .subscribe();
+      } else {
+        this.timelineCommandService
+          .getCommandsByTrainingRun(this.trainingRunId, this.isStandalone, this.isAdaptive)
+          .pipe(take(1))
+          .subscribe();
+      }
     } else {
       this.timelineCommandService
         .getTrainingRunsOfTrainingInstance(

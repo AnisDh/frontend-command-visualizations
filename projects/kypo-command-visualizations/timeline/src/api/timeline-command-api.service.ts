@@ -36,6 +36,27 @@ export abstract class TimelineCommandApiService {
   }
 
   /**
+   * Sends https request to retrieve all commands for given sandbox id with forbidden commands flagged.
+   * @param runId training run id of trainee
+   * @param isAdaptive set to true if the endpoint should use adaptive training service
+   * @param forbiddenCommands a list of forbiddenCommands
+   */
+  getForbiddenFlaggedCommandsByTrainingRun(
+    runId: number,
+    isAdaptive: boolean,
+    forbiddenCommands: string[]
+  ): Observable<Command[]> {
+    const baseUrl = isAdaptive ? this._adaptiveVisualizationsEndpoint : this._visualizationsEndpoint;
+    const forbiddenCommandsString = forbiddenCommands.join(',');
+
+    return this._http
+      .get<CommandDTO[]>(
+        `${baseUrl}/commands/training-runs/${runId}${this.endpointUri}?forbiddenCommands=${forbiddenCommandsString}`
+      )
+      .pipe(map((response) => CommandMapper.fromDTOs(response)));
+  }
+
+  /**
    * Sends http request to retrieve all training runs of a given training instance
    * @param instanceId instance ID
    */

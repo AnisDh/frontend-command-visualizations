@@ -37,6 +37,25 @@ export class TimelineCommandService {
   }
 
   /**
+   * Retrieves all commands for given sandbox id.
+   * @param runId training run id of trainee
+   * @param isStandalone based on this parameter the method picks the appropriate endpoint
+   * @param isAdaptive set to true if the endpoint should use adaptive training service
+   * @param forbiddenCommands a list of forbiddenCommands
+   */
+  getFlaggedForbiddenCommandsByTrainingRun(
+    runId: number,
+    isStandalone: boolean,
+    isAdaptive: boolean,
+    forbiddenCommands: string[]
+  ): Observable<Command[]> {
+    const commands$ = isStandalone
+      ? this.commandApiConcreteService.getForbiddenFlaggedCommandsByTrainingRun(runId, isAdaptive, forbiddenCommands)
+      : this.timelineCommandApiService.getForbiddenFlaggedCommandsByTrainingRun(runId, isAdaptive, forbiddenCommands);
+    return commands$.pipe(tap((commands) => this.commandsSubject$.next(commands)));
+  }
+
+  /**
    * Retrieves all training runs of a given training instance
    * @param instanceId instance ID
    * @param isStandalone based on this parameter the method picks the appropriate endpoint
