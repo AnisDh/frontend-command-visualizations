@@ -29,7 +29,7 @@
           {{command.trainingTime}}
         </mgl-timeline-entry-side>
         <mgl-timeline-entry-header>
-          <div [style.color]="command.isForbidden ? 'red' : ''">
+          <div [style.color]="checkCommandColor(command) ? 'red' : ''">
             {{command.cmd}} {{command.options}}
           </div>
         </mgl-timeline-entry-header>

@@ -6,6 +6,7 @@ import { tap } from 'rxjs/operators';
 import { TimelineCommandApiConcreteService } from '../api/timeline-command-api.concrete.service';
 import { CommandApiConcreteService } from '../api/command-api.concrete.service';
 import { OffsetPaginationEvent } from '@sentinel/common/pagination';
+import { ForbiddenCommand } from '../model/forbidden-command';
 
 @Injectable()
 export class TimelineCommandService {
@@ -23,6 +24,9 @@ export class TimelineCommandService {
   private selectedTrainingRunSubject$: BehaviorSubject<number> = new BehaviorSubject(null);
   selectedTrainingRun$: Observable<number> = this.selectedTrainingRunSubject$.asObservable();
 
+  private forbiddenCommandsSubject$: BehaviorSubject<ForbiddenCommand[]> = new BehaviorSubject([]);
+  forbiddenCommands$: Observable<ForbiddenCommand[]> = this.forbiddenCommandsSubject$.asObservable();
+
   /**
    * Retrieves all commands for given sandbox id.
    * @param runId training run id of trainee
@@ -33,25 +37,6 @@ export class TimelineCommandService {
     const commands$ = isStandalone
       ? this.commandApiConcreteService.getCommandsByTrainingRun(runId, isAdaptive)
       : this.timelineCommandApiService.getCommandsByTrainingRun(runId, isAdaptive);
-    return commands$.pipe(tap((commands) => this.commandsSubject$.next(commands)));
-  }
-
-  /**
-   * Retrieves all commands for given sandbox id.
-   * @param runId training run id of trainee
-   * @param isStandalone based on this parameter the method picks the appropriate endpoint
-   * @param isAdaptive set to true if the endpoint should use adaptive training service
-   * @param forbiddenCommands a list of forbiddenCommands
-   */
-  getFlaggedForbiddenCommandsByTrainingRun(
-    runId: number,
-    isStandalone: boolean,
-    isAdaptive: boolean,
-    forbiddenCommands: string[]
-  ): Observable<Command[]> {
-    const commands$ = isStandalone
-      ? this.commandApiConcreteService.getForbiddenFlaggedCommandsByTrainingRun(runId, isAdaptive, forbiddenCommands)
-      : this.timelineCommandApiService.getForbiddenFlaggedCommandsByTrainingRun(runId, isAdaptive, forbiddenCommands);
     return commands$.pipe(tap((commands) => this.commandsSubject$.next(commands)));
   }
 
