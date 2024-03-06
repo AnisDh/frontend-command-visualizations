@@ -19,7 +19,7 @@ export abstract class TimelineCommandApiService {
   protected readonly _adaptiveVisualizationsEndpoint = `${this._configService.config.adaptiveBasePath}visualizations`;
   protected readonly _instanceEndpoint = `${this._configService.config.trainingBasePath}training-instances`;
   protected readonly _adaptiveInstanceEndpoint = `${this._configService.config.adaptiveBasePath}training-instances`;
-  protected readonly _cheatingDetectionEndpoint = `${this._configService.config.adaptiveBasePath}cheating-detections`;
+  protected readonly _cheatingDetectionEndpoint = `${this._configService.config.trainingBasePath}cheating-detections`;
   constructor(
     private _http: HttpClient,
     private _configService: VisualizationConfigService,
