@@ -1,3 +1,7 @@
+### 15.1.0 Add support for cheating detection colorization of commands.
+* 8eb4b53 -- [CI/CD] Update packages.json version based on GitLab tag.
+* 0c28b79 -- Merge branch 'forbidden-commands-integration' into 'master'
+* 7b5676e -- Forbidden commands integration
 ### 15.0.0 Update to Angular 15
 * 1664878 -- [CI/CD] Update packages.json version based on GitLab tag.
 * 1e5fe0e -- Merge branch '8-update-to-angular-15' into 'master'
