@@ -4,8 +4,9 @@ import { TimelineCommandService } from './service/timeline-command.service';
 import { Command } from './model/command';
 import { TrainingRun } from './model/training-run';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { take } from 'rxjs/operators';
+import { take, map } from 'rxjs/operators';
 import { OffsetPaginationEvent } from '@sentinel/common/pagination';
+import { ForbiddenCommand } from './model/forbidden-command';
 
 @Component({
   selector: 'kypo-timeline',
@@ -17,11 +18,14 @@ export class TimelineComponent implements OnInit {
 
   @Input() trainingInstanceId: number;
   @Input() trainingRunId: number;
+  @Input() detectionEventId: number;
+  @Input() isForbidden: boolean;
   @Input() isStandalone: boolean;
   @Input() isAdaptive: boolean;
 
   commands$: Observable<Command[]>;
   trainingRuns$: Observable<TrainingRun[]>;
+  forbiddenCommands$: Observable<ForbiddenCommand[]>;
 
   private selectedTrainingRunSubject$: BehaviorSubject<number> = new BehaviorSubject(null);
   selectedTrainingRun$: Observable<number> = this.selectedTrainingRunSubject$.asObservable();
@@ -49,6 +53,19 @@ export class TimelineComponent implements OnInit {
         .pipe(take(1))
         .subscribe();
     }
+    if (this.isForbidden && this.detectionEventId) {
+      this.forbiddenCommands$ = this.timelineCommandService.forbiddenCommands$;
+    }
+  }
+
+  checkCommandColor(command: Command): Observable<boolean> {
+    return this.forbiddenCommands$.pipe(
+      map((forbiddenCommands) => {
+        return forbiddenCommands.some((forbiddenCommand) => {
+          return command.commandType === forbiddenCommand.type && command.cmd === forbiddenCommand.command;
+        });
+      })
+    );
   }
 
   onTraineeSelect(event): void {

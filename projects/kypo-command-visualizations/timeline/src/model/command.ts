@@ -5,4 +5,5 @@ export class Command {
   options: string;
   commandType: string;
   cmd: string;
+  isForbidden?: boolean;
 }
