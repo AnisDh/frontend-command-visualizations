@@ -29,10 +29,8 @@
           {{command.trainingTime}}
         </mgl-timeline-entry-side>
         <mgl-timeline-entry-header>
-          <div *ngIf="isForbidden">
-            <div [style.color]="checkCommandColor(command) ? 'red' : ''">
-              {{command.cmd}} {{command.options}}
-            </div>
+          <div *ngIf="isForbidden" [style.color]="checkCommandColor(command) ? 'red' : ''">
+            {{command.cmd}} {{command.options}}
           </div>
           <div *ngIf="!isForbidden">
             {{command.cmd}} {{command.options}}
