@@ -6,7 +6,7 @@ import { TrainingRun } from './model/training-run';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { take, map } from 'rxjs/operators';
 import { OffsetPaginationEvent } from '@sentinel/common/pagination';
-import { ForbiddenCommand } from './model/forbidden-command';
+import { DetectedForbiddenCommand } from './model/detected-forbidden-command';
 
 @Component({
   selector: 'kypo-timeline',
@@ -25,7 +25,7 @@ export class TimelineComponent implements OnInit {
 
   commands$: Observable<Command[]>;
   trainingRuns$: Observable<TrainingRun[]>;
-  forbiddenCommands$: Observable<ForbiddenCommand[]>;
+  forbiddenCommands$: Observable<DetectedForbiddenCommand[]>;
 
   private selectedTrainingRunSubject$: BehaviorSubject<number> = new BehaviorSubject(null);
   selectedTrainingRun$: Observable<number> = this.selectedTrainingRunSubject$.asObservable();
@@ -54,7 +54,7 @@ export class TimelineComponent implements OnInit {
         .subscribe();
     }
     if (this.isForbidden && this.detectionEventId) {
-      this.forbiddenCommands$ = this.timelineCommandService.forbiddenCommands$;
+      this.forbiddenCommands$ = this.timelineCommandService.getForbiddenCommandsOfDetectionEvent(this.detectionEventId);
     }
   }
 
