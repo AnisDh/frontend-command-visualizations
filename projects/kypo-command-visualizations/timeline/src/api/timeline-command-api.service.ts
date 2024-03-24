@@ -10,9 +10,9 @@ import { TrainingRunMapper } from './mappers/training-run-mapper';
 import { TrainingRunRestResource } from './dto/training-run-rest-resource';
 import { TrainingRunDTO } from './dto/training-run-dto';
 import { OffsetPaginationEvent } from '@sentinel/common/pagination';
-import { ForbiddenCommand } from '../model/forbidden-command';
-import { ForbiddenCommandDTO } from './dto/forbidden-command-dto';
-import { ForbiddenCommandMapper } from './mappers/forbidden-command-mapper';
+import { DetectedForbiddenCommand } from '../model/detected-forbidden-command';
+import { DetectedForbiddenCommandMapper } from './mappers/detected-forbidden-command-mapper';
+import { DetectedForbiddenCommandDTO } from './dto/detected-forbidden-command-dto';
 
 export abstract class TimelineCommandApiService {
   protected readonly _visualizationsEndpoint = `${this._configService.config.trainingBasePath}visualizations`;
@@ -66,10 +66,10 @@ export abstract class TimelineCommandApiService {
       .pipe(map((response) => TrainingRunMapper.fromDTOs(response.content)));
   }
 
-  getForbiddenCommandsOfDetectionEvent(detectionEventId: number): Observable<ForbiddenCommand[]> {
+  getForbiddenCommandsOfDetectionEvent(detectionEventId: number): Observable<DetectedForbiddenCommand[]> {
     const params = new HttpParams().append('eventId', detectionEventId.toString());
     return this._http
-      .get<ForbiddenCommandDTO[]>(`${this._cheatingDetectionEndpoint}/forbidden-commands`, { params })
-      .pipe(map((response) => ForbiddenCommandMapper.fromDTOs(response)));
+      .get<DetectedForbiddenCommandDTO[]>(`${this._cheatingDetectionEndpoint}/detected-commands`, { params })
+      .pipe(map((response) => DetectedForbiddenCommandMapper.fromDTOs(response)));
   }
 }
