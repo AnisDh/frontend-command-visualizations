@@ -1,3 +1,7 @@
+### 15.1.1 Fix colorization issues.
+* c9235f4 -- [CI/CD] Update packages.json version based on GitLab tag.
+* e13a2f7 -- Merge branch 'forbidden-commands-integration' into 'master'
+* d0cd737 -- Forbidden commands integration
 ### 15.1.0 Add support for cheating detection colorization of commands.
 * 8eb4b53 -- [CI/CD] Update packages.json version based on GitLab tag.
 * 0c28b79 -- Merge branch 'forbidden-commands-integration' into 'master'
