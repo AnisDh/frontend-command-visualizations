@@ -29,12 +29,7 @@
           {{command.trainingTime}}
         </mgl-timeline-entry-side>
         <mgl-timeline-entry-header>
-          <div *ngIf="isForbidden" [style.color]="checkCommandColor(command) ? 'red' : ''">
-            {{command.cmd}} {{command.options}}
-          </div>
-          <div *ngIf="!isForbidden">
-            {{command.cmd}} {{command.options}}
-          </div>
+          <div>{{command.cmd}} {{command.options}}</div>
         </mgl-timeline-entry-header>
 
         <mgl-timeline-entry-content [expandAnimationTiming]="'200ms ease'"
@@ -44,7 +39,7 @@
             <div><b>IP: </b>{{command.fromHostIp}}</div>
           </div>
         </mgl-timeline-entry-content>
-        <mgl-timeline-entry-dot [size]="SIZE"></mgl-timeline-entry-dot>
+        <mgl-timeline-entry-dot [size]="SIZE" [style.background-color]="checkCommandColor(command) ? 'red' : ''"></mgl-timeline-entry-dot>
       </mgl-timeline-entry>
     </mgl-timeline>
   </div>
