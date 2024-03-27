@@ -1,3 +1,7 @@
+### 15.1.2 Update detected forbidden command model.
+* 89ecc33 -- [CI/CD] Update packages.json version based on GitLab tag.
+* 5796c69 -- Merge branch 'forbidden-commands-integration' into 'master'
+* 07bcabf -- Forbidden commands integration
 ### 15.1.1 Fix colorization issues.
 * c9235f4 -- [CI/CD] Update packages.json version based on GitLab tag.
 * e13a2f7 -- Merge branch 'forbidden-commands-integration' into 'master'
