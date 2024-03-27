@@ -1,3 +1,18 @@
+### 15.1.3 Change background color for forbidden commands.
+* 35b21d8 -- [CI/CD] Update packages.json version based on GitLab tag.
+* 0955225 -- Merge branch 'forbidden-commands-integration' into 'master'
+* cfb324d -- Merge branch 'master' into 'forbidden-commands-integration'
+* 889bb05 -- fix version number
+* af955e2 -- Change background color for forbidden commands
+* 917dcb3 -- Merge branch 'master' into 'forbidden-commands-integration'
+* eb178cc -- Update version
+* 73211c9 -- Update detected forbidden commands model
+* 8a72b78 -- Fix colorization issue
+* c4b3e6e -- Update visualization of forbidden commands
+* 468f7f6 -- Merge branch 'master' into forbidden-commands-integration
+* 78c0742 -- Update version
+* 8c60c15 -- Add color recognition for forbidden commands
+* 1a5101d -- integrate forbidden commands with color
 ### 15.1.2 Update detected forbidden command model.
 * 89ecc33 -- [CI/CD] Update packages.json version based on GitLab tag.
 * 5796c69 -- Merge branch 'forbidden-commands-integration' into 'master'
