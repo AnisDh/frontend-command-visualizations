@@ -3,8 +3,8 @@ import { UntypedFormBuilder } from '@angular/forms';
 import { TimelineCommandService } from './service/timeline-command.service';
 import { Command } from './model/command';
 import { TrainingRun } from './model/training-run';
-import { BehaviorSubject, Observable } from 'rxjs';
-import { take, map } from 'rxjs/operators';
+import { BehaviorSubject, Observable, of } from 'rxjs';
+import { map, take } from 'rxjs/operators';
 import { OffsetPaginationEvent } from '@sentinel/common/pagination';
 import { DetectedForbiddenCommand } from './model/detected-forbidden-command';
 
@@ -37,6 +37,7 @@ export class TimelineComponent implements OnInit {
     this.commands$ = this.timelineCommandService.commands$;
     this.trainingRuns$ = this.timelineCommandService.trainingRuns$;
     this.selectedTrainingRun$ = this.timelineCommandService.selectedTrainingRun$;
+    this.forbiddenCommands$ = this.timelineCommandService.forbiddenCommands$;
     if (this.trainingRunId) {
       this.timelineCommandService
         .getCommandsByTrainingRun(this.trainingRunId, this.isStandalone, this.isAdaptive)
@@ -54,16 +55,20 @@ export class TimelineComponent implements OnInit {
         .subscribe();
     }
     if (this.isForbidden && this.detectionEventId) {
-      this.forbiddenCommands$ = this.timelineCommandService.getForbiddenCommandsOfDetectionEvent(this.detectionEventId);
+      this.timelineCommandService.getForbiddenCommandsOfDetectionEvent(this.detectionEventId).pipe(take(1)).subscribe();
     }
   }
 
-  checkCommandColor(command: Command): Observable<boolean> {
+  commandPrefix(command: Command): Observable<string> {
+    if (!this.isForbidden) {
+      return of('');
+    }
     return this.forbiddenCommands$.pipe(
       map((forbiddenCommands) => {
-        return forbiddenCommands.some((forbiddenCommand) => {
-          return command.commandType === forbiddenCommand.type && command.cmd === forbiddenCommand.command;
+        const isForbidden = forbiddenCommands.some((forbiddenCommand) => {
+          return command.cmd === forbiddenCommand.command;
         });
+        return isForbidden ? '[x] ' : '';
       })
     );
   }
