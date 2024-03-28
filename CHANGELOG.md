@@ -1,3 +1,7 @@
+### 15.1.4 Fix behavior subject for forbidden commands.
+* 53fd1e4 -- [CI/CD] Update packages.json version based on GitLab tag.
+* 685b5d9 -- Merge branch 'forbidden-commands-integration' into 'master'
+* 044d10a -- Forbidden commands integration
 ### 15.1.3 Change background color for forbidden commands.
 * 35b21d8 -- [CI/CD] Update packages.json version based on GitLab tag.
 * 0955225 -- Merge branch 'forbidden-commands-integration' into 'master'
