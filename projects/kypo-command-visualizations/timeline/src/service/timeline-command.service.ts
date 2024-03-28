@@ -79,6 +79,7 @@ export class TimelineCommandService {
    * @param eventId the event id
    */
   getForbiddenCommandsOfDetectionEvent(eventId: number): Observable<DetectedForbiddenCommand[]> {
-    return this.timelineCommandApiService.getForbiddenCommandsOfDetectionEvent(eventId);
+    const forbiddenCommands = this.timelineCommandApiService.getForbiddenCommandsOfDetectionEvent(eventId);
+    return forbiddenCommands.pipe(tap((commands) => this.forbiddenCommandsSubject$.next(commands)));
   }
 }
