@@ -59,16 +59,15 @@ export class TimelineComponent implements OnInit {
     }
   }
 
-  commandPrefix(command: Command): Observable<string> {
+  checkCommandColor(command: Command): Observable<boolean> {
     if (!this.isForbidden) {
-      return of('');
+      of(false);
     }
     return this.forbiddenCommands$.pipe(
       map((forbiddenCommands) => {
-        const isForbidden = forbiddenCommands.some((forbiddenCommand) => {
+        return forbiddenCommands.some((forbiddenCommand) => {
           return command.cmd === forbiddenCommand.command;
         });
-        return isForbidden ? '[x] ' : '';
       })
     );
   }
