@@ -1,3 +1,7 @@
+### 15.1.5 Update boolean directive of command.
+* decc652 -- [CI/CD] Update packages.json version based on GitLab tag.
+* eeab923 -- Merge branch 'forbidden-commands-integration' into 'master'
+* 7bff18b -- Forbidden commands integration
 ### 15.1.4 Fix behavior subject for forbidden commands.
 * 53fd1e4 -- [CI/CD] Update packages.json version based on GitLab tag.
 * 685b5d9 -- Merge branch 'forbidden-commands-integration' into 'master'
