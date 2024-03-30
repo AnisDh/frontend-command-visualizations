@@ -1,3 +1,7 @@
+### 15.1.6 Fix commands not displaying.
+* 9cf89b2 -- [CI/CD] Update packages.json version based on GitLab tag.
+* 77e3f5d -- Merge branch 'forbidden-commands-integration' into 'master'
+* 9e41a16 -- Forbidden commands integration
 ### 15.1.5 Update boolean directive of command.
 * decc652 -- [CI/CD] Update packages.json version based on GitLab tag.
 * eeab923 -- Merge branch 'forbidden-commands-integration' into 'master'
