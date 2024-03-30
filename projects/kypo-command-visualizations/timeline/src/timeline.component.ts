@@ -4,7 +4,7 @@ import { TimelineCommandService } from './service/timeline-command.service';
 import { Command } from './model/command';
 import { TrainingRun } from './model/training-run';
 import { BehaviorSubject, Observable, of } from 'rxjs';
-import { map, take } from 'rxjs/operators';
+import { take } from 'rxjs/operators';
 import { OffsetPaginationEvent } from '@sentinel/common/pagination';
 import { DetectedForbiddenCommand } from './model/detected-forbidden-command';
 
@@ -57,19 +57,6 @@ export class TimelineComponent implements OnInit {
     if (this.isForbidden && this.detectionEventId) {
       this.timelineCommandService.getForbiddenCommandsOfDetectionEvent(this.detectionEventId).pipe(take(1)).subscribe();
     }
-  }
-
-  checkCommandColor(command: Command): Observable<boolean> {
-    if (!this.isForbidden) {
-      of(false);
-    }
-    return this.forbiddenCommands$.pipe(
-      map((forbiddenCommands) => {
-        return forbiddenCommands.some((forbiddenCommand) => {
-          return command.cmd === forbiddenCommand.command;
-        });
-      })
-    );
   }
 
   onTraineeSelect(event): void {

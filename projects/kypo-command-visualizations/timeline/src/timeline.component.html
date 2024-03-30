@@ -29,14 +29,7 @@
           {{command.trainingTime}}
         </mgl-timeline-entry-side>
         <mgl-timeline-entry-header>
-          <ng-container *ngIf="checkCommandColor(command) | async as isCommandForbidden">
-            <div *ngIf="isCommandForbidden" [style.color]="'red'">
-              [x] {{command.cmd}} {{command.options}}
-            </div>
-            <div *ngIf="!isCommandForbidden">
-              {{command.cmd}} {{command.options}}
-            </div>
-          </ng-container>
+            <div>{{command.cmd}} {{command.options}}</div>
         </mgl-timeline-entry-header>
 
         <mgl-timeline-entry-content [expandAnimationTiming]="'200ms ease'"
