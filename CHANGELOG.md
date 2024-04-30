@@ -1,3 +1,8 @@
+### 16.0.0 Update to Angular 16 and update local issuer to keycloak.
+* 987339a -- [CI/CD] Update packages.json version based on GitLab tag.
+* af753fb -- Merge branch '9-update-to-angular-16' into 'master'
+* 08f6dd2 -- Update local issuer to keycloak
+* 45e5c70 -- Update to Angular 16
 ### 15.1.6 Fix commands not displaying.
 * 9cf89b2 -- [CI/CD] Update packages.json version based on GitLab tag.
 * 77e3f5d -- Merge branch 'forbidden-commands-integration' into 'master'
