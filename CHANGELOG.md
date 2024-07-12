@@ -1,3 +1,7 @@
+### 16.0.1 Update sentinel components version.
+* 99134c7 -- [CI/CD] Update packages.json version based on GitLab tag.
+* fb5343c -- Merge branch 'update-sentinel-components-version' into 'master'
+* fcbeecc -- Update sentinel components version
 ### 16.0.0 Update to Angular 16 and update local issuer to keycloak.
 * 987339a -- [CI/CD] Update packages.json version based on GitLab tag.
 * af753fb -- Merge branch '9-update-to-angular-16' into 'master'
