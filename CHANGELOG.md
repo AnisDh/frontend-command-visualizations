@@ -1,3 +1,8 @@
+### 16.0.2 Update sentinel versions.
+* 2f1b752 -- [CI/CD] Update packages.json version based on GitLab tag.
+* cafd909 -- Merge branch 'update-sentinel-versions' into 'master'
+* eff9b5a -- Update sentinel layout package
+* bf8056a -- Update sentinel versions
 ### 16.0.1 Update sentinel components version.
 * 99134c7 -- [CI/CD] Update packages.json version based on GitLab tag.
 * fb5343c -- Merge branch 'update-sentinel-components-version' into 'master'
