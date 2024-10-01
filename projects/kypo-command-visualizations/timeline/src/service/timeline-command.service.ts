@@ -12,7 +12,7 @@ import { DetectedForbiddenCommand } from '../model/detected-forbidden-command';
 export class TimelineCommandService {
   constructor(
     private timelineCommandApiService: TimelineCommandApiConcreteService,
-    private commandApiConcreteService: CommandApiConcreteService
+    private commandApiConcreteService: CommandApiConcreteService,
   ) {}
 
   private commandsSubject$: BehaviorSubject<Command[]> = new BehaviorSubject([]);
@@ -51,7 +51,7 @@ export class TimelineCommandService {
     instanceId: number,
     isStandalone: boolean,
     isAdaptive: boolean,
-    pagination?: OffsetPaginationEvent
+    pagination?: OffsetPaginationEvent,
   ): Observable<TrainingRun[]> {
     const trainees$ = isStandalone
       ? this.commandApiConcreteService.getTrainingRunsOfTrainingInstance(instanceId, isAdaptive, pagination)

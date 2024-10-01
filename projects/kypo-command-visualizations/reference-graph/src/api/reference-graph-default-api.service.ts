@@ -11,7 +11,10 @@ import { ReferenceGraphApiService } from './reference-graph-api.service';
 export class ReferenceGraphDefaultApiService extends ReferenceGraphApiService {
   private readonly graphEndpoint = `${this.configService.config.trainingBasePath}visualizations/graphs`;
 
-  constructor(private http: HttpClient, private configService: VisualizationConfigService) {
+  constructor(
+    private http: HttpClient,
+    private configService: VisualizationConfigService,
+  ) {
     super();
   }
 

@@ -5,7 +5,10 @@ import { TimelineCommandApiService } from './timeline-command-api.service';
 
 @Injectable()
 export class CommandApiConcreteService extends TimelineCommandApiService {
-  constructor(private http: HttpClient, private configService: VisualizationConfigService) {
+  constructor(
+    private http: HttpClient,
+    private configService: VisualizationConfigService,
+  ) {
     super(http, configService, configService.COMMANDS_EXTENSION);
   }
 }

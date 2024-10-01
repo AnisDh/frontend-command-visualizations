@@ -30,7 +30,10 @@ export class TimelineComponent implements OnInit {
   private selectedTrainingRunSubject$: BehaviorSubject<number> = new BehaviorSubject(null);
   selectedTrainingRun$: Observable<number> = this.selectedTrainingRunSubject$.asObservable();
 
-  constructor(private timelineCommandService: TimelineCommandService, public fb: UntypedFormBuilder) {}
+  constructor(
+    private timelineCommandService: TimelineCommandService,
+    public fb: UntypedFormBuilder,
+  ) {}
 
   ngOnInit(): void {
     const initialPagination = new OffsetPaginationEvent(0, Number.MAX_SAFE_INTEGER, '', 'asc');
@@ -49,7 +52,7 @@ export class TimelineComponent implements OnInit {
           this.trainingInstanceId,
           this.isStandalone,
           this.isAdaptive,
-          initialPagination
+          initialPagination,
         )
         .pipe(take(1))
         .subscribe();

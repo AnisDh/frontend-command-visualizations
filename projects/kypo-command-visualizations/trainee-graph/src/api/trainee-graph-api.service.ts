@@ -13,7 +13,10 @@ import { TrainingRun } from '../model/training-run';
 export class TraineeGraphApiService {
   private readonly visualizationsEndpoint = `${this.configService.config.trainingBasePath}visualizations`;
 
-  constructor(private http: HttpClient, private configService: VisualizationConfigService) {}
+  constructor(
+    private http: HttpClient,
+    private configService: VisualizationConfigService,
+  ) {}
 
   /**
    * Sends http request to retrieve trainee graph for trainee
