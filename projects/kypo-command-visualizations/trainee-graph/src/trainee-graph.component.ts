@@ -16,7 +16,7 @@ export class TraineeGraphComponent implements OnInit, OnDestroy {
   @Input() trainingInstanceId: number;
   @Input() trainingRunId: number;
 
-  private graphviz: Graphviz<any, any, any, any>;
+  private graphviz: Graphviz;
   hasError = false;
   isAlive = true;
 

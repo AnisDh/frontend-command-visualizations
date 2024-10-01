@@ -15,7 +15,7 @@ export class ReferenceGraphComponent implements OnInit {
   @Input() trainingInstanceId: number;
   @Input() trainingRunId: number;
   public hasError = false;
-  private graphviz: Graphviz<any, any, any, any>;
+  private graphviz: Graphviz;
 
   constructor(private graphService: ReferenceGraphService) {}
 

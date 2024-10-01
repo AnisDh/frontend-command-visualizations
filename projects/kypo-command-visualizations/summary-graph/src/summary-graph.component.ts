@@ -12,7 +12,7 @@ export class SummaryGraphComponent implements OnInit {
   constructor(private graphService: SummaryGraphService) {}
 
   @Input() trainingInstanceId: number;
-  private graphviz: Graphviz<any, any, any, any>;
+  private graphviz: Graphviz;
   error = undefined;
 
   ngOnInit(): void {

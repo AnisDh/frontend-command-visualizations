@@ -3,7 +3,7 @@ import { UntypedFormBuilder } from '@angular/forms';
 import { TimelineCommandService } from './service/timeline-command.service';
 import { Command } from './model/command';
 import { TrainingRun } from './model/training-run';
-import { BehaviorSubject, Observable, of } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { take } from 'rxjs/operators';
 import { OffsetPaginationEvent } from '@sentinel/common/pagination';
 import { DetectedForbiddenCommand } from './model/detected-forbidden-command';

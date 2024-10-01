@@ -19,7 +19,36 @@ export default [...compat.extends(
 ).map(config => ({
     ...config,
     files: ["**/*.ts"],
-})), {
+})),
+  {
+    files: ["kypo-command-visualizations-example/**/*.ts"],
+    "@angular-eslint/directive-selector": ["error", {
+      type: "attribute",
+      prefix: "app-",
+      style: "camelCase",
+    }],
+
+    "@angular-eslint/component-selector": ["error", {
+      type: "element",
+      prefix: "app-",
+      style: "kebab-case",
+    }],
+  },
+  {
+    files: ["kypo-command-visualizations/**/*.ts"],
+    "@angular-eslint/directive-selector": ["error", {
+      type: "attribute",
+      prefix: "kypo-",
+      style: "camelCase",
+    }],
+
+    "@angular-eslint/component-selector": ["error", {
+      type: "element",
+      prefix: "kypo-",
+      style: "kebab-case",
+    }],
+  },
+  {
     files: ["**/*.ts"],
 
     plugins: {
@@ -40,18 +69,6 @@ export default [...compat.extends(
         "max-len": ["error", {
             code: 140,
             ignorePattern: "import .*",
-        }],
-
-        "@angular-eslint/directive-selector": ["error", {
-            type: "attribute",
-            prefix: "app",
-            style: "camelCase",
-        }],
-
-        "@angular-eslint/component-selector": ["error", {
-            type: "element",
-            prefix: "app",
-            style: "kebab-case",
         }],
 
         quotes: ["error", "single", {
