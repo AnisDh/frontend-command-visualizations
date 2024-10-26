@@ -14,7 +14,10 @@ import { TrainingRunMapper } from './mappers/training-run-mapper';
 export class MistakeCommandApiService {
   private readonly visualizationsEndpoint = `${this.configService.config.trainingBasePath}visualizations`;
 
-  constructor(private http: HttpClient, private configService: VisualizationConfigService) {}
+  constructor(
+    private http: HttpClient,
+    private configService: VisualizationConfigService,
+  ) {}
 
   /**
    * Get correct/incorrect commands executed during the given training runs.
@@ -28,14 +31,13 @@ export class MistakeCommandApiService {
     instanceId: number,
     runIds: number[],
     correct: boolean,
-    mistakeType: string[]
+    mistakeType: string[],
   ): Observable<AggregatedCommands[]> {
     const params = { runIds: runIds, correct: correct, mistakeTypes: mistakeType };
     return this.http
-      .get<AggregatedCommandsDTO[]>(
-        `${this.visualizationsEndpoint}/commands/training-instances/${instanceId}/aggregated`,
-        { params }
-      )
+      .get<
+        AggregatedCommandsDTO[]
+      >(`${this.visualizationsEndpoint}/commands/training-instances/${instanceId}/aggregated`, { params })
       .pipe(map((response) => AggregatedCommandMapper.fromDTOs(response)));
   }
 
@@ -49,7 +51,7 @@ export class MistakeCommandApiService {
   getAggregatedCommandsForTrainee(
     runId: number,
     correct: boolean,
-    mistakeType: string[]
+    mistakeType: string[],
   ): Observable<AggregatedCommands[]> {
     const params = { correct: correct, mistakeTypes: mistakeType };
     return this.http

@@ -10,7 +10,10 @@ import { VisualizationConfigService } from '@muni-kypo-crp/command-visualization
 export class SummaryGraphApiService {
   private readonly graphEndpoint = `${this.configService.config.trainingBasePath}visualizations/graphs`;
 
-  constructor(private http: HttpClient, private configService: VisualizationConfigService) {}
+  constructor(
+    private http: HttpClient,
+    private configService: VisualizationConfigService,
+  ) {}
 
   /**
    * Sends http request to retrieve summary graph for training

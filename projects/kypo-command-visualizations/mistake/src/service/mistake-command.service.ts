@@ -35,7 +35,7 @@ export class MistakeCommandService {
   getAggregatedCommandsForTrainee(
     runId: number,
     correct: boolean,
-    mistakeType: string[]
+    mistakeType: string[],
   ): Observable<AggregatedCommands[]> {
     this.isLoadingSubject$.next(true);
     this.hasErrorSubject$.next(false);
@@ -49,8 +49,8 @@ export class MistakeCommandService {
         () => {
           this.hasErrorSubject$.next(true);
           this.isLoadingSubject$.next(false);
-        }
-      )
+        },
+      ),
     );
   }
 
@@ -66,7 +66,7 @@ export class MistakeCommandService {
     instanceId: number,
     runIds: number[],
     correct: boolean,
-    mistakeType: string[]
+    mistakeType: string[],
   ): Observable<AggregatedCommands[]> {
     this.isLoadingSubject$.next(true);
     this.hasErrorSubject$.next(false);
@@ -82,8 +82,8 @@ export class MistakeCommandService {
           () => {
             this.hasErrorSubject$.next(true);
             this.isLoadingSubject$.next(false);
-          }
-        )
+          },
+        ),
       );
   }
 

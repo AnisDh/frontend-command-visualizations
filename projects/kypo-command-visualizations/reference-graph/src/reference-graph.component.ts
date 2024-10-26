@@ -15,7 +15,7 @@ export class ReferenceGraphComponent implements OnInit {
   @Input() trainingInstanceId: number;
   @Input() trainingRunId: number;
   public hasError = false;
-  private graphviz: Graphviz<any, any, any, any>;
+  private graphviz: Graphviz;
 
   constructor(private graphService: ReferenceGraphService) {}
 
@@ -34,8 +34,8 @@ export class ReferenceGraphComponent implements OnInit {
           (graph) => {
             this.graphviz = graphviz('div.reference-graph').zoom(true).fit(true).renderDot(graph.graph);
           },
-          () => (this.hasError = true)
-        )
+          () => (this.hasError = true),
+        ),
       )
       .subscribe();
   }

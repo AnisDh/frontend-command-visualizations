@@ -24,7 +24,7 @@ export class MistakeComponent implements OnInit {
   hasError$: Observable<boolean>;
   isLoading$: Observable<boolean>;
 
-  traineesDropdownList: any[] = [];
+  traineesDropdownList: ResourceSelect[] = [];
 
   private selectedTrainingRunSubject$: BehaviorSubject<ResourceSelect[]> = new BehaviorSubject([]);
   selectedTrainingRuns$: Observable<ResourceSelect[]> = this.selectedTrainingRunSubject$.asObservable();
@@ -33,7 +33,7 @@ export class MistakeComponent implements OnInit {
   selectedMistakeTypes$: Observable<ResourceSelect[]> = this.selectedMistakeTypesSubject$.asObservable();
 
   resourcesMapping: SentinelResourceSelectorMapping;
-  mistakesResources: any[] = [];
+  mistakesResources: ResourceSelect[] = [];
   correct = false;
 
   constructor(private commandService: MistakeCommandService) {}
@@ -87,7 +87,7 @@ export class MistakeComponent implements OnInit {
       .getAggregatedCommandsForTrainee(
         this.trainingRunId,
         this.correct,
-        this.commandService.getSelectedMistakeTypes().map((mistake) => mistake.title)
+        this.commandService.getSelectedMistakeTypes().map((mistake) => mistake.title),
       )
       .pipe(take(1))
       .subscribe();
@@ -99,7 +99,7 @@ export class MistakeComponent implements OnInit {
         this.trainingInstanceId,
         this.commandService.getSelectedTrainees().map((trainee) => trainee.id),
         this.correct,
-        this.commandService.getSelectedMistakeTypes().map((mistake) => mistake.title)
+        this.commandService.getSelectedMistakeTypes().map((mistake) => mistake.title),
       )
       .pipe(take(1))
       .subscribe();
@@ -109,7 +109,7 @@ export class MistakeComponent implements OnInit {
     this.hasError$ = this.commandService.hasError$;
     this.isLoading$ = this.commandService.isLoading$;
     this.aggregatedWrongCommands$ = this.commandService.aggregatedCommands$.pipe(
-      map((resource) => new CommandTable(resource))
+      map((resource) => new CommandTable(resource)),
     );
   }
 
@@ -133,7 +133,7 @@ export class MistakeComponent implements OnInit {
               };
             });
           }),
-          take(1)
+          take(1),
         )
         .subscribe();
     }

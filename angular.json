@@ -131,21 +131,21 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "kypo-command-visualizations-example:build"
+            "buildTarget": "kypo-command-visualizations-example:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "kypo-command-visualizations-example:build:production"
+              "buildTarget": "kypo-command-visualizations-example:build:production"
             },
             "local": {
-              "browserTarget": "kypo-command-visualizations-example:build:local"
+              "buildTarget": "kypo-command-visualizations-example:build:local"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "kypo-command-visualizations-example:build"
+            "buildTarget": "kypo-command-visualizations-example:build"
           }
         },
         "test": {

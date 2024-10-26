@@ -8,7 +8,10 @@ import { tap } from 'rxjs/operators';
 
 @Injectable()
 export class TraineeGraphService {
-  constructor(private http: HttpClient, private traineeGraphApiService: TraineeGraphApiService) {}
+  constructor(
+    private http: HttpClient,
+    private traineeGraphApiService: TraineeGraphApiService,
+  ) {}
 
   private trainingRunsSubject$: BehaviorSubject<TrainingRun[]> = new BehaviorSubject([]);
   trainingRuns$: Observable<TrainingRun[]> = this.trainingRunsSubject$.asObservable();

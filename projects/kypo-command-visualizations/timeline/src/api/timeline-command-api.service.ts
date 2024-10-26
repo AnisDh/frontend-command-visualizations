@@ -23,7 +23,7 @@ export abstract class TimelineCommandApiService {
   constructor(
     private _http: HttpClient,
     private _configService: VisualizationConfigService,
-    private endpointUri: string
+    private endpointUri: string,
   ) {}
 
   /**
@@ -57,7 +57,7 @@ export abstract class TimelineCommandApiService {
   getTrainingRunsOfTrainingInstance(
     instanceId: number,
     isAdaptive: boolean,
-    pagination: OffsetPaginationEvent
+    pagination: OffsetPaginationEvent,
   ): Observable<TrainingRun[]> {
     const params = PaginationParams.forJavaAPI(pagination);
     const baseUrl = isAdaptive ? this._adaptiveInstanceEndpoint : this._instanceEndpoint;

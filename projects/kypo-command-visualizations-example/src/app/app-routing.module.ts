@@ -13,7 +13,7 @@ const routes: Routes = [
     path: 'reference-graph',
     loadChildren: () =>
       import('./visualizations/reference-graph-page/reference-graph-page.module').then(
-        (m) => m.ReferenceGraphPageModule
+        (m) => m.ReferenceGraphPageModule,
       ),
     canActivate: [SentinelAuthGuardWithLogin],
   },

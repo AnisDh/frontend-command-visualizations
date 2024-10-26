@@ -16,7 +16,7 @@ export class TraineeGraphComponent implements OnInit, OnDestroy {
   @Input() trainingInstanceId: number;
   @Input() trainingRunId: number;
 
-  private graphviz: Graphviz<any, any, any, any>;
+  private graphviz: Graphviz;
   hasError = false;
   isAlive = true;
 
@@ -26,7 +26,10 @@ export class TraineeGraphComponent implements OnInit, OnDestroy {
   traineeGraph$: Observable<Graph>;
   trainingRuns$: Observable<TrainingRun[]>;
 
-  constructor(private graphService: TraineeGraphService, public fb: UntypedFormBuilder) {}
+  constructor(
+    private graphService: TraineeGraphService,
+    public fb: UntypedFormBuilder,
+  ) {}
 
   ngOnInit(): void {
     this.selectedTrainingRun$ = this.graphService.selectedTrainingRun$;
@@ -39,8 +42,8 @@ export class TraineeGraphComponent implements OnInit, OnDestroy {
             this.graphviz = graphviz('div.trainee-graph').zoom(true).fit(true).renderDot(result.graph);
           }
         },
-        () => (this.hasError = true)
-      )
+        () => (this.hasError = true),
+      ),
     );
     this.traineeGraph$.subscribe();
     if (this.trainingRunId) {
