@@ -4,7 +4,7 @@ import { Graph } from '../model/graph';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { GraphMapper } from './mappers/graph-mapper';
-import { VisualizationConfigService } from '@muni-kypo-crp/command-visualizations/internal';
+import { VisualizationConfigService } from '@cyberrangecz-platform/command-visualizations/internal';
 import { ReferenceGraphApiService } from './reference-graph-api.service';
 
 @Injectable()

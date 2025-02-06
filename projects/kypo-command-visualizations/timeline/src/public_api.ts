@@ -1,5 +1,5 @@
 /*
- * Public API Surface of @muni-kypo-crp/command-visualizations/timeline
+ * Public API Surface of @cyberrangecz-platform/command-visualizations/timeline
  */
 
 export * from './timeline.module';

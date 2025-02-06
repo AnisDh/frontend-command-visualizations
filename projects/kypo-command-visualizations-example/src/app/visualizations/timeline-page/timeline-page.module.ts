@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TimelinePageRoutingModule } from './timeline-page-routing.module';
 import { TimelinePageComponent } from './timeline-page.component';
-import { TimelineModule } from '@muni-kypo-crp/command-visualizations/timeline';
+import { TimelineModule } from '@cyberrangecz-platform/command-visualizations/timeline';
 import { environment } from '../../../environments/environment';
 
 @NgModule({

@@ -1,5 +1,5 @@
 /*
- * Public API Surface of @muni-kypo-crp/command-visualizations/reference-graph
+ * Public API Surface of @cyberrangecz-platform/command-visualizations/reference-graph
  */
 export * from './reference-graph.module';
 export * from './reference-graph.component';

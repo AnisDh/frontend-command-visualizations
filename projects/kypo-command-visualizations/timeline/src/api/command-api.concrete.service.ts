@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { VisualizationConfigService } from '@muni-kypo-crp/command-visualizations/internal';
+import { VisualizationConfigService } from '@cyberrangecz-platform/command-visualizations/internal';
 import { TimelineCommandApiService } from './timeline-command-api.service';
 
 @Injectable()

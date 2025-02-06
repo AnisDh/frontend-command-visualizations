@@ -1,4 +1,4 @@
-import { Column, Row, RowExpand, ExpandableSentinelTable } from '@sentinel/components/table';
+import { Column, ExpandableSentinelTable, Row, RowExpand } from '@sentinel/components/table';
 import { CommandDetailComponent } from '../detail/command-detail.component';
 import { AggregatedCommands } from '../model/aggregated-commands';
 

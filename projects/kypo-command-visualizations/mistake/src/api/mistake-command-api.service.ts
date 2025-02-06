@@ -4,7 +4,7 @@ import { AggregatedCommands } from '../model/aggregated-commands';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { AggregatedCommandMapper } from './mappers/aggregated-command-mapper';
-import { VisualizationConfigService } from '@muni-kypo-crp/command-visualizations/internal';
+import { VisualizationConfigService } from '@cyberrangecz-platform/command-visualizations/internal';
 import { AggregatedCommandsDTO } from './dto/aggregated-commands-dto';
 import { TrainingRun } from '../model/training-run';
 import { TrainingRunDTO } from './dto/training-run-dto';

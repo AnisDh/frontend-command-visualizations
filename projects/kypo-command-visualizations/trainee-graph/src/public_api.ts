@@ -1,5 +1,5 @@
 /*
- * Public API Surface of @muni-kypo-crp/command-visualizations/trainee-graph
+ * Public API Surface of @cyberrangecz-platform/command-visualizations/trainee-graph
  */
 
 export * from './trainee-graph.module';

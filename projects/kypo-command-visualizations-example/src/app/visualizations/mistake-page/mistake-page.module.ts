@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MistakePageRoutingModule } from './mistake-page-routing.module';
-import { MistakeModule } from '@muni-kypo-crp/command-visualizations/mistake';
+import { MistakeModule } from '@cyberrangecz-platform/command-visualizations/mistake';
 import { environment } from '../../../environments/environment';
 import { MistakePageComponent } from './mistake-page.component';
 

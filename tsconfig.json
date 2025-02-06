@@ -1,45 +1,45 @@
 /* To learn more about this file see: https://angular.io/config/tsconfig. */
 {
-  "compileOnSave": false,
-  "compilerOptions": {
-    "baseUrl": "./projects/kypo-command-visualizations",
-    "outDir": "./dist/out-tsc",
-    "sourceMap": true,
-    "declaration": false,
-    "downlevelIteration": true,
-    "experimentalDecorators": true,
-    "module": "esnext",
-    "moduleResolution": "node",
-    "importHelpers": true,
-    "target": "ES2022",
-    "lib": [
-      "es2020",
-      "dom"
-    ],
-    "paths": {
-      "@muni-kypo-crp/command-visualizations/mistake": [
-        "./mistake/src/public_api.ts"
-      ],
-      "@muni-kypo-crp/command-visualizations/reference-graph": [
-        "./reference-graph/src/public_api.ts"
-      ],
-      "@muni-kypo-crp/command-visualizations/summary-graph": [
-        "./summary-graph/src/public_api.ts"
-      ],
-      "@muni-kypo-crp/command-visualizations/timeline": [
-        "./timeline/src/public_api.ts"
-      ],
-      "@muni-kypo-crp/command-visualizations/trainee-graph": [
-        "./trainee-graph/src/public_api.ts"
-      ],
-      "@muni-kypo-crp/command-visualizations/internal": [
-        "./internal/src/public_api.ts"
-      ]
+    "compileOnSave": false,
+    "compilerOptions": {
+        "baseUrl": "./projects/kypo-command-visualizations",
+        "outDir": "./dist/out-tsc",
+        "sourceMap": true,
+        "declaration": false,
+        "downlevelIteration": true,
+        "experimentalDecorators": true,
+        "module": "esnext",
+        "moduleResolution": "node",
+        "importHelpers": true,
+        "target": "ES2022",
+        "lib": [
+            "es2020",
+            "dom"
+        ],
+        "paths": {
+            "@cyberrangecz-platform/command-visualizations/mistake": [
+                "./mistake/src/public_api.ts"
+            ],
+            "@cyberrangecz-platform/command-visualizations/reference-graph": [
+                "./reference-graph/src/public_api.ts"
+            ],
+            "@cyberrangecz-platform/command-visualizations/summary-graph": [
+                "./summary-graph/src/public_api.ts"
+            ],
+            "@cyberrangecz-platform/command-visualizations/timeline": [
+                "./timeline/src/public_api.ts"
+            ],
+            "@cyberrangecz-platform/command-visualizations/trainee-graph": [
+                "./trainee-graph/src/public_api.ts"
+            ],
+            "@cyberrangecz-platform/command-visualizations/internal": [
+                "./internal/src/public_api.ts"
+            ]
+        },
+        "useDefineForClassFields": false
     },
-    "useDefineForClassFields": false
-  },
-  "angularCompilerOptions": {
-    "fullTemplateTypeCheck": true,
-    "strictInjectionParameters": true
-  }
+    "angularCompilerOptions": {
+        "fullTemplateTypeCheck": true,
+        "strictInjectionParameters": true
+    }
 }

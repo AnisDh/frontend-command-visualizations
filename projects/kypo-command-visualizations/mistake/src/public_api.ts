@@ -1,5 +1,5 @@
 /*
- * Public API Surface of @muni-kypo-crp/command-visualizations/mistake
+ * Public API Surface of @cyberrangecz-platform/command-visualizations/mistake
  */
 export * from './mistake.module';
 export * from './mistake.component';

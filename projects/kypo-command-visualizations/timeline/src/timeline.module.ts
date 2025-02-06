@@ -7,8 +7,7 @@ import { TimelineCommandService } from './service/timeline-command.service';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSelectModule } from '@angular/material/select';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import { CommandVisualizationConfig } from '@muni-kypo-crp/command-visualizations/internal';
-import { VisualizationConfigService } from '@muni-kypo-crp/command-visualizations/internal';
+import { CommandVisualizationConfig, VisualizationConfigService } from '@cyberrangecz-platform/command-visualizations/internal';
 import { TimelineCommandApiConcreteService } from './api/timeline-command-api.concrete.service';
 import { CommandApiConcreteService } from './api/command-api.concrete.service';
 

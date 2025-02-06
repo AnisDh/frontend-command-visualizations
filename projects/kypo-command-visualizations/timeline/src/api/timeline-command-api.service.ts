@@ -5,7 +5,7 @@ import { CommandDTO } from './dto/command-dto';
 import { map } from 'rxjs/operators';
 import { CommandMapper } from './mappers/command-mapper';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { PaginationParams, VisualizationConfigService } from '@muni-kypo-crp/command-visualizations/internal';
+import { PaginationParams, VisualizationConfigService } from '@cyberrangecz-platform/command-visualizations/internal';
 import { TrainingRunMapper } from './mappers/training-run-mapper';
 import { TrainingRunRestResource } from './dto/training-run-rest-resource';
 import { TrainingRunDTO } from './dto/training-run-dto';
@@ -20,6 +20,7 @@ export abstract class TimelineCommandApiService {
   protected readonly _instanceEndpoint = `${this._configService.config.trainingBasePath}training-instances`;
   protected readonly _adaptiveInstanceEndpoint = `${this._configService.config.adaptiveBasePath}training-instances`;
   protected readonly _cheatingDetectionEndpoint = `${this._configService.config.trainingBasePath}cheating-detections`;
+
   constructor(
     private _http: HttpClient,
     private _configService: VisualizationConfigService,

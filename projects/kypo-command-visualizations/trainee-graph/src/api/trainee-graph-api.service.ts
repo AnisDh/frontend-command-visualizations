@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { Graph } from '../model/graph';
 import { map } from 'rxjs/operators';
 import { GraphMapper } from './mappers/graph-mapper';
-import { VisualizationConfigService } from '@muni-kypo-crp/command-visualizations/internal';
+import { VisualizationConfigService } from '@cyberrangecz-platform/command-visualizations/internal';
 import { TrainingRunMapper } from './mappers/training-run-mapper';
 import { TrainingRunDTO } from './dto/training-run-dto';
 import { TrainingRun } from '../model/training-run';

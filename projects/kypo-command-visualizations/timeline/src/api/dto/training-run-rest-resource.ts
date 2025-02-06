@@ -1,5 +1,5 @@
 import { TrainingRunDTO } from './training-run-dto';
-import { Paginated } from '@muni-kypo-crp/command-visualizations/internal';
+import { Paginated } from '@cyberrangecz-platform/command-visualizations/internal';
 
 export interface TrainingRunRestResource {
   /**

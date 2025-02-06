@@ -4,8 +4,7 @@ import { SummaryGraphComponent } from './summary-graph.component';
 import { SummaryGraphService } from './service/summary-graph.service';
 import { MatButtonModule } from '@angular/material/button';
 import { SummaryGraphApiService } from './api/summary-graph-api.service';
-import { VisualizationConfigService } from '@muni-kypo-crp/command-visualizations/internal';
-import { CommandVisualizationConfig } from '@muni-kypo-crp/command-visualizations/internal';
+import { CommandVisualizationConfig, VisualizationConfigService } from '@cyberrangecz-platform/command-visualizations/internal';
 import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
 

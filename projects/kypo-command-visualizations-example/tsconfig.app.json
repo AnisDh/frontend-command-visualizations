@@ -1,15 +1,19 @@
 {
-  "extends": "../../tsconfig.json",
-  "compilerOptions": {
-    "outDir": "../out-tsc/app",
-    "types": [],
-    "paths": {
-      "@muni-kypo-crp/command-visualizations": ["../kypo-command-visualizations/src/public_api.ts"],
-      "@muni-kypo-crp/command-visualizations/*": ["../kypo-command-visualizations/*/src/public_api.ts"]
-    }
-  },
-  "files": [
-    "src/main.ts",
-    "src/polyfills.ts"
-  ]
+    "extends": "../../tsconfig.json",
+    "compilerOptions": {
+        "outDir": "../out-tsc/app",
+        "types": [],
+        "paths": {
+            "@cyberrangecz-platform/command-visualizations": [
+                "../kypo-command-visualizations/src/public_api.ts"
+            ],
+            "@cyberrangecz-platform/command-visualizations/*": [
+                "../kypo-command-visualizations/*/src/public_api.ts"
+            ]
+        }
+    },
+    "files": [
+        "src/main.ts",
+        "src/polyfills.ts"
+    ]
 }

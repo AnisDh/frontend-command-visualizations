@@ -1,13 +1,13 @@
 {
-    "name": "@muni-kypo-crp/command-visualizations",
-    "version": "16.0.2",
+    "name": "@cyberrangecz-platform/command-visualizations",
+    "version": "0.0.1",
     "dependencies": {
         "tslib": "^2.7.0"
     },
     "peerDependencies": {
-        "@angular/common": "^18.2.7",
-        "@angular/core": "^18.2.7",
-        "@angular/material": "^18.2.7"
+        "@angular/common": "^18.2.13",
+        "@angular/core": "^18.2.13",
+        "@angular/material": "^18.2.13"
     },
     "optionalDependencies": {}
 }

@@ -12,8 +12,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { SentinelResourceSelectorModule } from '@sentinel/components/resource-selector';
 import { MatCardModule } from '@angular/material/card';
-import { VisualizationConfigService } from '@muni-kypo-crp/command-visualizations/internal';
-import { CommandVisualizationConfig } from '@muni-kypo-crp/command-visualizations/internal';
+import { CommandVisualizationConfig, VisualizationConfigService } from '@cyberrangecz-platform/command-visualizations/internal';
 
 @NgModule({
   declarations: [MistakeComponent, CommandDetailComponent],
