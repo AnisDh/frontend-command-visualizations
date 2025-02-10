@@ -6,21 +6,21 @@
     "version": 1,
     "newProjectRoot": "projects",
     "projects": {
-        "kypo-command-visualizations": {
+        "command-visualizations": {
             "projectType": "library",
-            "root": "projects/kypo-command-visualizations",
-            "sourceRoot": "projects/kypo-command-visualizations/src",
-            "prefix": "kypo-command-visualizations",
+            "root": "projects/command-visualizations",
+            "sourceRoot": "projects/command-visualizations/src",
+            "prefix": "command-visualizations",
             "architect": {
                 "build": {
                     "builder": "@angular-devkit/build-angular:ng-packagr",
                     "options": {
-                        "tsConfig": "projects/kypo-command-visualizations/tsconfig.lib.json",
-                        "project": "projects/kypo-command-visualizations/ng-package.json"
+                        "tsConfig": "projects/command-visualizations/tsconfig.lib.json",
+                        "project": "projects/command-visualizations/ng-package.json"
                     },
                     "configurations": {
                         "production": {
-                            "tsConfig": "projects/kypo-command-visualizations/tsconfig.lib.prod.json"
+                            "tsConfig": "projects/command-visualizations/tsconfig.lib.prod.json"
                         },
                         "development": {}
                     },
@@ -29,49 +29,49 @@
                 "test": {
                     "builder": "@angular-devkit/build-angular:karma",
                     "options": {
-                        "main": "projects/kypo-command-visualizations/test.ts",
-                        "tsConfig": "projects/kypo-command-visualizations/tsconfig.spec.json",
-                        "karmaConfig": "projects/kypo-command-visualizations/karma.conf.js"
+                        "main": "projects/command-visualizations/test.ts",
+                        "tsConfig": "projects/command-visualizations/tsconfig.spec.json",
+                        "karmaConfig": "projects/command-visualizations/karma.conf.js"
                     }
                 },
                 "lint": {
                     "builder": "@angular-eslint/builder:lint",
                     "options": {
                         "lintFilePatterns": [
-                            "projects/kypo-command-visualizations/**/*.ts",
-                            "projects/kypo-command-visualizations/**/*.html"
+                            "projects/command-visualizations/**/*.ts",
+                            "projects/command-visualizations/**/*.html"
                         ]
                     }
                 }
             }
         },
-        "kypo-command-visualizations-example": {
+        "command-visualizations-example": {
             "projectType": "application",
             "schematics": {
                 "@schematics/angular:application": {
                     "strict": true
                 }
             },
-            "root": "projects/kypo-command-visualizations-example",
-            "sourceRoot": "projects/kypo-command-visualizations-example/src",
+            "root": "projects/command-visualizations-example",
+            "sourceRoot": "projects/command-visualizations-example/src",
             "prefix": "app",
             "architect": {
                 "build": {
                     "builder": "@angular-devkit/build-angular:browser",
                     "options": {
-                        "outputPath": "dist/kypo-command-visualizations-example",
-                        "index": "projects/kypo-command-visualizations-example/src/index.html",
-                        "main": "projects/kypo-command-visualizations-example/src/main.ts",
-                        "polyfills": "projects/kypo-command-visualizations-example/src/polyfills.ts",
-                        "tsConfig": "projects/kypo-command-visualizations-example/tsconfig.app.json",
+                        "outputPath": "dist/command-visualizations-example",
+                        "index": "projects/command-visualizations-example/src/index.html",
+                        "main": "projects/command-visualizations-example/src/main.ts",
+                        "polyfills": "projects/command-visualizations-example/src/polyfills.ts",
+                        "tsConfig": "projects/command-visualizations-example/tsconfig.app.json",
                         "assets": [
-                            "projects/kypo-command-visualizations-example/src/favicon.ico",
-                            "projects/kypo-command-visualizations-example/src/assets"
+                            "projects/command-visualizations-example/src/favicon.ico",
+                            "projects/command-visualizations-example/src/assets"
                         ],
                         "styles": [
                             "./node_modules/@angular/material/prebuilt-themes/indigo-pink.css",
                             "node_modules/animate.css/animate.css",
-                            "projects/kypo-command-visualizations-example/src/styles.css"
+                            "projects/command-visualizations-example/src/styles.css"
                         ],
                         "scripts": [
                             "node_modules/jquery/dist/jquery.min.js"
@@ -87,8 +87,8 @@
                         "production": {
                             "fileReplacements": [
                                 {
-                                    "replace": "projects/kypo-command-visualizations-example/src/environments/environment.ts",
-                                    "with": "projects/kypo-command-visualizations-example/src/environments/environment.prod.ts"
+                                    "replace": "projects/command-visualizations-example/src/environments/environment.ts",
+                                    "with": "projects/command-visualizations-example/src/environments/environment.prod.ts"
                                 }
                             ],
                             "optimization": true,
@@ -120,8 +120,8 @@
                             ],
                             "fileReplacements": [
                                 {
-                                    "replace": "projects/kypo-command-visualizations-example/src/environments/environment.ts",
-                                    "with": "projects/kypo-command-visualizations-example/src/environments/environment.local.ts"
+                                    "replace": "projects/command-visualizations-example/src/environments/environment.ts",
+                                    "with": "projects/command-visualizations-example/src/environments/environment.local.ts"
                                 }
                             ]
                         }
@@ -131,36 +131,36 @@
                 "serve": {
                     "builder": "@angular-devkit/build-angular:dev-server",
                     "options": {
-                        "buildTarget": "kypo-command-visualizations-example:build"
+                        "buildTarget": "command-visualizations-example:build"
                     },
                     "configurations": {
                         "production": {
-                            "buildTarget": "kypo-command-visualizations-example:build:production"
+                            "buildTarget": "command-visualizations-example:build:production"
                         },
                         "local": {
-                            "buildTarget": "kypo-command-visualizations-example:build:local"
+                            "buildTarget": "command-visualizations-example:build:local"
                         }
                     }
                 },
                 "extract-i18n": {
                     "builder": "@angular-devkit/build-angular:extract-i18n",
                     "options": {
-                        "buildTarget": "kypo-command-visualizations-example:build"
+                        "buildTarget": "command-visualizations-example:build"
                     }
                 },
                 "test": {
                     "builder": "@angular-devkit/build-angular:karma",
                     "options": {
-                        "main": "projects/kypo-command-visualizations-example/src/test.ts",
-                        "polyfills": "projects/kypo-command-visualizations-example/src/polyfills.ts",
-                        "tsConfig": "projects/kypo-command-visualizations-example/tsconfig.spec.json",
-                        "karmaConfig": "projects/kypo-command-visualizations-example/karma.conf.js",
+                        "main": "projects/command-visualizations-example/src/test.ts",
+                        "polyfills": "projects/command-visualizations-example/src/polyfills.ts",
+                        "tsConfig": "projects/command-visualizations-example/tsconfig.spec.json",
+                        "karmaConfig": "projects/command-visualizations-example/karma.conf.js",
                         "assets": [
-                            "projects/kypo-command-visualizations-example/src/favicon.ico"
+                            "projects/command-visualizations-example/src/favicon.ico"
                         ],
                         "styles": [
                             "./node_modules/@angular/material/prebuilt-themes/indigo-pink.css",
-                            "projects/kypo-command-visualizations-example/src/styles.css"
+                            "projects/command-visualizations-example/src/styles.css"
                         ],
                         "scripts": []
                     }
@@ -169,8 +169,8 @@
                     "builder": "@angular-eslint/builder:lint",
                     "options": {
                         "lintFilePatterns": [
-                            "projects/kypo-command-visualizations-example/src/app/visualizations/**/*.ts",
-                            "projects/kypo-command-visualizations-example/**/*.component.html"
+                            "projects/command-visualizations-example/src/app/visualizations/**/*.ts",
+                            "projects/command-visualizations-example/**/*.component.html"
                         ]
                     }
                 },
@@ -178,11 +178,11 @@
                     "builder": "@angular-devkit/build-angular:protractor",
                     "options": {
                         "protractorConfig": "e2e/protractor.conf.js",
-                        "devServerTarget": "kypo-command-visualizations-example:serve"
+                        "devServerTarget": "command-visualizations-example:serve"
                     },
                     "configurations": {
                         "production": {
-                            "devServerTarget": "kypo-command-visualizations-example:serve:production"
+                            "devServerTarget": "command-visualizations-example:serve:production"
                         }
                     }
                 }

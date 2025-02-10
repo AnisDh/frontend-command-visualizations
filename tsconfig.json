@@ -2,7 +2,7 @@
 {
     "compileOnSave": false,
     "compilerOptions": {
-        "baseUrl": "./projects/kypo-command-visualizations",
+        "baseUrl": "./projects/command-visualizations",
         "outDir": "./dist/out-tsc",
         "sourceMap": true,
         "declaration": false,
