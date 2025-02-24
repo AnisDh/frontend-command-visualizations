@@ -2,6 +2,8 @@
 
 Library for visualization of used commands in a training session.
 
+For information on usage, see library [README.md](projects/command-visualizations/README.md)
+
 ## Running the demo app locally
 
 1. Pull and run the[Training service](https://github.com/cyberrangecz/backend-training), the [Adaptive training service](https://github.com/cyberrangecz/backend-adaptive-training) and the [User and group service](https://github.com/cyberrangecz/backend-user-and-group) or the whole [deployment](https://github.com/cyberrangecz/devops-helm).
