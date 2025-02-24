@@ -17,11 +17,11 @@ Trainee can only see his commands and by default see every mistake type he/she h
 For Organizer view
 
 ```angular2html
-<crczp-mistake [trainingInstanceId]="trainingInstanceId"></crczp-mistake>
+<crczp-mistake [trainingInstanceId]="trainingInstanceId"/>
 ```
 
 For Trainee view
 
 ```angular2html
-<crczp-mistake [trainingInstanceId]="trainingInstanceId" [trainingRunId]="trainingRunId"></crczp-mistake>
+<crczp-mistake [trainingInstanceId]="trainingInstanceId" [trainingRunId]="trainingRunId"/>
 ```

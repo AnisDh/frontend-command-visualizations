@@ -19,13 +19,13 @@ Trainee can only see his commands and by default see every mistake type he/she h
 For Organizer view
 
 ```angular2html
-<crczp-mistake></crczp-mistake>
+<crczp-mistake/>
 ```
 
 For Trainee view
 
 ```angular2html
-<crczp-mistake [sandboxId]="sandboxID"></crczp-mistake>
+<crczp-mistake [sandboxId]="sandboxID"/>
 ```
 
 ## Reference graph
@@ -35,7 +35,7 @@ Reference graph shows reference solution for training. Its zoomable component wh
 ### Usage
 
 ```angular2html
-<crczp-reference-graph></crczp-reference-graph>
+<crczp-reference-graph/>
 ```
 
 ## Summary graph
@@ -45,7 +45,7 @@ Summary graph shows results of all trainees in training. Its zoomable component 
 ### Usage
 
 ```angular2html
-<crczp-summary-graph></crczp-summary-graph>
+<crczp-summary-graph/>
 ```
 
 ## Timeline
@@ -58,13 +58,13 @@ Detail about particular commands is displayed along with time they were submitte
 For Organizer view
 
 ```angular2html
-<crczp-timeline></crczp-timeline>
+<crczp-timeline/>
 ```
 
 For Trainee view
 
 ```angular2html
-<crczp-timeline [sandboxId]="sandboxID"></crczp-timeline>
+<crczp-timeline [sandboxId]="sandboxID"/>
 ```
 
 ## Trainee graph
@@ -75,5 +75,5 @@ to. Its zoomable component which allows traversal through graph.
 ### Usage
 
 ```angular2html
-<crczp-trainee-graph></crczp-trainee-graph>
+<crczp-trainee-graph/>
 ```

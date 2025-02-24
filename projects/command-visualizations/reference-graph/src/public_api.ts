@@ -1,5 +1,5 @@
 /*
- * Public API Surface of @cyberrangecz-platform/command-visualizations/reference-graph
+ * Public API Surface of @crczp/command-visualizations/reference-graph
  */
 export * from './reference-graph.module';
 export * from './reference-graph.component';

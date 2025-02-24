@@ -9,14 +9,14 @@ export const environment = {
     production: true,
     commandVisualizationConfig: {
         trainingBasePath: API_URL + '/training/api/v1/',
-        adaptiveBasePath: API_URL + '/adaptive-training/api/v1/'
+        adaptiveBasePath: API_URL + '/adaptive-training/api/v1/',
     },
     authConfig: {
         guardMainPageRedirect: 'visualizations',
         guardLoginPageRedirect: 'login',
         interceptorAllowedUrls: [API_URL, OIDC_URL],
         authorizationStrategyConfig: {
-            authorizationUrl: API_URL + '/user-and-group/api/v1/users/info'
+            authorizationUrl: API_URL + '/user-and-group/api/v1/users/info',
         },
         providers: [
             {
@@ -32,9 +32,9 @@ export const environment = {
                     scope: 'openid email profile offline_access',
                     logoutUrl: OIDC_URL + '/keycloak/realms/CRCZP/protocol/openid-connect/logout',
                     silentRefreshRedirectUri: HOME_URL + '/silent-refresh.html',
-                    postLogoutRedirectUri: HOME_URL + '/logout-confirmed'
-                }
-            }
-        ]
-    }
+                    postLogoutRedirectUri: HOME_URL + '/logout-confirmed',
+                },
+            },
+        ],
+    },
 };

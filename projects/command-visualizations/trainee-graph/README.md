@@ -6,5 +6,5 @@ to. Its zoomable component which allows traversal through graph.
 ## Usage
 
 ```angular2html
-<crczp-trainee-graph [trainingInstanceId]="trainingInstanceId" [trainingRunId]="trainingRunId"></crczp-trainee-graph>
+<crczp-trainee-graph [trainingInstanceId]="trainingInstanceId" [trainingRunId]="trainingRunId"/>
 ```

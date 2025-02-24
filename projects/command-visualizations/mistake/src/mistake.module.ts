@@ -12,29 +12,29 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { SentinelResourceSelectorModule } from '@sentinel/components/resource-selector';
 import { MatCardModule } from '@angular/material/card';
-import { CommandVisualizationConfig, VisualizationConfigService } from '@cyberrangecz-platform/command-visualizations/internal';
+import { CommandVisualizationConfig, VisualizationConfigService } from '@crczp/command-visualizations/internal';
 
 @NgModule({
-  declarations: [MistakeComponent, CommandDetailComponent],
-  imports: [
-    CommonModule,
-    FormsModule,
-    MatTableModule,
-    MatListModule,
-    SentinelTableModule,
-    MatButtonModule,
-    MatSlideToggleModule,
-    SentinelResourceSelectorModule,
-    MatCardModule,
-  ],
-  exports: [MistakeComponent],
-  providers: [MistakeCommandService, MistakeCommandApiService, VisualizationConfigService],
+    declarations: [MistakeComponent, CommandDetailComponent],
+    imports: [
+        CommonModule,
+        FormsModule,
+        MatTableModule,
+        MatListModule,
+        SentinelTableModule,
+        MatButtonModule,
+        MatSlideToggleModule,
+        SentinelResourceSelectorModule,
+        MatCardModule,
+    ],
+    exports: [MistakeComponent, CommandDetailComponent],
+    providers: [MistakeCommandService, MistakeCommandApiService, VisualizationConfigService],
 })
 export class MistakeModule {
-  static forRoot(config: CommandVisualizationConfig): ModuleWithProviders<MistakeModule> {
-    return {
-      ngModule: MistakeModule,
-      providers: [{ provide: CommandVisualizationConfig, useValue: config }],
-    };
-  }
+    static forRoot(config: CommandVisualizationConfig): ModuleWithProviders<MistakeModule> {
+        return {
+            ngModule: MistakeModule,
+            providers: [{ provide: CommandVisualizationConfig, useValue: config }],
+        };
+    }
 }

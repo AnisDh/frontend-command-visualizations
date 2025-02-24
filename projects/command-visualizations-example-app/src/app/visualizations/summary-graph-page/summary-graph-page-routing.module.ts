@@ -3,14 +3,14 @@ import { RouterModule, Routes } from '@angular/router';
 import { SummaryGraphPageComponent } from './summary-graph-page.component';
 
 const routes: Routes = [
-  {
-    path: '',
-    component: SummaryGraphPageComponent,
-  },
+    {
+        path: '',
+        component: SummaryGraphPageComponent,
+    },
 ];
 
 @NgModule({
-  imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule],
+    imports: [RouterModule.forChild(routes)],
+    exports: [RouterModule],
 })
 export class SummaryGraphPageRoutingModule {}

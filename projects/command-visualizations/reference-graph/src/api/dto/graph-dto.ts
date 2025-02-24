@@ -1,3 +1,3 @@
 export class GraphDTO {
-  graph: string;
+    graph: string;
 }

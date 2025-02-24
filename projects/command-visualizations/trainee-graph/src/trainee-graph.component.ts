@@ -8,72 +8,72 @@ import { BehaviorSubject, Observable } from 'rxjs';
 import { Graph } from './model/graph';
 
 @Component({
-  selector: 'crczp-trainee-graph',
-  templateUrl: './trainee-graph.component.html',
-  styleUrls: ['./trainee-graph.component.css'],
+    selector: 'crczp-trainee-graph',
+    templateUrl: './trainee-graph.component.html',
+    styleUrls: ['./trainee-graph.component.css'],
 })
 export class TraineeGraphComponent implements OnInit, OnDestroy {
-  @Input() trainingInstanceId: number;
-  @Input() trainingRunId: number;
+    @Input() trainingInstanceId: number;
+    @Input() trainingRunId: number;
 
-  private graphviz: Graphviz;
-  hasError = false;
-  isAlive = true;
+    private graphviz: Graphviz;
+    hasError = false;
+    isAlive = true;
 
-  private selectedTrainingRunSubject$: BehaviorSubject<number> = new BehaviorSubject(null);
-  selectedTrainingRun$: Observable<number> = this.selectedTrainingRunSubject$.asObservable();
+    private selectedTrainingRunSubject$: BehaviorSubject<number> = new BehaviorSubject(null);
+    selectedTrainingRun$: Observable<number> = this.selectedTrainingRunSubject$.asObservable();
 
-  traineeGraph$: Observable<Graph>;
-  trainingRuns$: Observable<TrainingRun[]>;
+    traineeGraph$: Observable<Graph>;
+    trainingRuns$: Observable<TrainingRun[]>;
 
-  constructor(
-    private graphService: TraineeGraphService,
-    public fb: UntypedFormBuilder,
-  ) {}
+    constructor(
+        private graphService: TraineeGraphService,
+        public fb: UntypedFormBuilder,
+    ) {}
 
-  ngOnInit(): void {
-    this.selectedTrainingRun$ = this.graphService.selectedTrainingRun$;
-    this.trainingRuns$ = this.graphService.trainingRuns$;
-    this.traineeGraph$ = this.graphService.traineeGraph$.pipe(
-      takeWhile(() => this.isAlive),
-      tap(
-        (result) => {
-          if (result) {
-            this.graphviz = graphviz('div.trainee-graph').zoom(true).fit(true).renderDot(result.graph);
-          }
-        },
-        () => (this.hasError = true),
-      ),
-    );
-    this.traineeGraph$.subscribe();
-    if (this.trainingRunId) {
-      this.showTraineeGraph(this.trainingRunId);
+    ngOnInit(): void {
+        this.selectedTrainingRun$ = this.graphService.selectedTrainingRun$;
+        this.trainingRuns$ = this.graphService.trainingRuns$;
+        this.traineeGraph$ = this.graphService.traineeGraph$.pipe(
+            takeWhile(() => this.isAlive),
+            tap(
+                (result) => {
+                    if (result) {
+                        this.graphviz = graphviz('div.trainee-graph').zoom(true).fit(true).renderDot(result.graph);
+                    }
+                },
+                () => (this.hasError = true),
+            ),
+        );
+        this.traineeGraph$.subscribe();
+        if (this.trainingRunId) {
+            this.showTraineeGraph(this.trainingRunId);
+        }
     }
-  }
 
-  onChange(event): void {
-    if (event.value) {
-      this.graphService.setSelectedTrainee(event.value);
+    onChange(event): void {
+        if (event.value) {
+            this.graphService.setSelectedTrainee(event.value);
+        }
     }
-  }
 
-  onSubmit(): void {
-    this.showTraineeGraph(this.graphService.getSelectedTrainee());
-  }
+    onSubmit(): void {
+        this.showTraineeGraph(this.graphService.getSelectedTrainee());
+    }
 
-  onTraineesSelectionOpened(): void {
-    this.graphService.getTrainingRunsOfTrainingInstance(this.trainingInstanceId).pipe(take(1)).subscribe();
-  }
+    onTraineesSelectionOpened(): void {
+        this.graphService.getTrainingRunsOfTrainingInstance(this.trainingInstanceId).pipe(take(1)).subscribe();
+    }
 
-  showTraineeGraph(trainingRunId: number): void {
-    this.graphService.getTraineeGraph(trainingRunId).pipe(take(1)).subscribe();
-  }
+    showTraineeGraph(trainingRunId: number): void {
+        this.graphService.getTraineeGraph(trainingRunId).pipe(take(1)).subscribe();
+    }
 
-  onResetZoom(): void {
-    this.graphviz.resetZoom();
-  }
+    onResetZoom(): void {
+        this.graphviz.resetZoom();
+    }
 
-  ngOnDestroy(): void {
-    this.isAlive = false;
-  }
+    ngOnDestroy(): void {
+        this.isAlive = false;
+    }
 }

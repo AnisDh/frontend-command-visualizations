@@ -1,5 +1,5 @@
 /*
- * Public API Surface of @cyberrangecz-platform/command-visualizations/trainee-graph
+ * Public API Surface of @crczp/command-visualizations/trainee-graph
  */
 
 export * from './trainee-graph.module';

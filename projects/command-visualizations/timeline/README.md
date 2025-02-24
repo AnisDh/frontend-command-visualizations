@@ -8,11 +8,11 @@ Detail about particular commands is displayed along with time they were submitte
 For Organizer view
 
 ```angular2html
-<crczp-timeline [trainingInstanceId]="trainingInstanceId"></crczp-timeline>
+<crczp-timeline [trainingInstanceId]="trainingInstanceId"/>
 ```
 
 For Trainee view
 
 ```angular2html
-<crczp-timeline [trainingInstanceId]="trainingInstanceId" [trainingRunId]="trainingRunId"></crczp-timeline>
+<crczp-timeline [trainingInstanceId]="trainingInstanceId" [trainingRunId]="trainingRunId"/>
 ```

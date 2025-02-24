@@ -1,0 +1,20 @@
+{
+    "/adaptive-training/api/v1/visualizations/commands/training-runs/:id/all": "/commands",
+    "/training/api/v1/visualizations/commands/training-runs/:trainingRunIds": "/commands",
+    "/training/api/v1/visualizations/commands/training-runs/:trainingRunIds/all": "/commands",
+    "/training/api/v1/visualizations/commands/correct?runIds=:trainingRunIds": "/correct_commands",
+    "/training/api/v1/visualizations/commands/training-instances/:id/aggregated?runIds=:trainingRunIds&correct=:true": "/correct_commands",
+    "/training/api/v1/visualizations/commands/incorrect?runIds=:trainingRunIds&mistakeTypes=:mistakeTypes": "/error_commands",
+    "/training/api/v1/visualizations/graphs/summary/training-instances/:id": "/summary_graph",
+    "/training/api/v1/visualizations/graphs/reference/training-instances/:id": "/reference_graph",
+    "/training/api/v1/visualizations/graphs/reference/training-definitions/:id": "/reference_graph",
+    "/training/api/v1/visualizations/graphs/reference/training-runs/:id": "/trainee_reference_graph",
+    "/training/api/v1/visualizations/graphs/trainee/training-runs/:id": "/trainee_graph",
+    "/training/api/v1/levels/sandboxes/:id": "/levels",
+    "/training/api/v1/visualizations/training-instances/:id/training-runs": "/trainees",
+    "/adaptive-training/api/v1/visualizations/training-instances/:id/training-runs": "/trainees",
+    "/adaptive-training/api/v1/training-instances/1/training-runs?page=:page&size=:size": "/traineesPaginated",
+    "/training/api/v1/training-instances/1/training-runs?page=:page&size=:size": "/traineesPaginated",
+    "/training/api/v1/trainees/sandboxes/:id": "/trainees",
+    "/training/api/v1/trainees/training-definitions/:id/training-instances/:id/sandboxes/:id": "/trainees"
+}

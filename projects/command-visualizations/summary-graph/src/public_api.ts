@@ -1,5 +1,5 @@
 /*
- * Public API Surface of @cyberrangecz-platform/command-visualizations/summary-graph
+ * Public API Surface of @crczp/command-visualizations/summary-graph
  */
 
 export * from './summary-graph.module';

@@ -4,7 +4,7 @@ import { HomePageComponent } from './home-page.component';
 import { HomePageRoutingModule } from './home-page-routing.module';
 
 @NgModule({
-  declarations: [HomePageComponent],
-  imports: [CommonModule, HomePageRoutingModule],
+    declarations: [HomePageComponent],
+    imports: [CommonModule, HomePageRoutingModule],
 })
 export class HomePageModule {}

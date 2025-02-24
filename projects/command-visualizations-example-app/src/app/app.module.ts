@@ -10,16 +10,16 @@ import { HttpClientModule } from '@angular/common/http';
 import { SentinelLayout1Module } from '@sentinel/layout/layout1';
 
 @NgModule({
-  declarations: [AppComponent],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    HttpClientModule,
-    BrowserAnimationsModule,
-    SentinelLayout1Module,
-    SentinelAuthModule.forRoot(environment.authConfig),
-  ],
-  providers: [SentinelAuthGuardWithLogin, SentinelNegativeAuthGuard],
-  bootstrap: [AppComponent],
+    declarations: [AppComponent],
+    imports: [
+        BrowserModule,
+        AppRoutingModule,
+        HttpClientModule,
+        BrowserAnimationsModule,
+        SentinelLayout1Module,
+        SentinelAuthModule.forRoot(environment.authConfig),
+    ],
+    providers: [SentinelAuthGuardWithLogin, SentinelNegativeAuthGuard],
+    bootstrap: [AppComponent],
 })
 export class AppModule {}

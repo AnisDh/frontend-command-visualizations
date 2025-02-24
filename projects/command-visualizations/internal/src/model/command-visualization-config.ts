@@ -2,6 +2,6 @@
  * Configuration class of command visualizations
  */
 export class CommandVisualizationConfig {
-  trainingBasePath: string;
-  adaptiveBasePath: string;
+    trainingBasePath: string;
+    adaptiveBasePath: string;
 }

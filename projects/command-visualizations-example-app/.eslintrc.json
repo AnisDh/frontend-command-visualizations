@@ -9,7 +9,7 @@
             ],
             "parserOptions": {
                 "project": [
-                    "projects/command-visualizations-example/tsconfig.*?.json"
+                    "projects/command-visualizations-example-app/tsconfig.*?.json"
                 ],
                 "createDefaultProgram": true
             },

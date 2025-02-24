@@ -5,5 +5,5 @@ Summary graph shows results of all trainees in training. Its zoomable component 
 ## Usage
 
 ```angular2html
-<crczp-summary-graph [trainingInstanceId]="trainingInstanceId"></crczp-summary-graph>
+<crczp-summary-graph [trainingInstanceId]="trainingInstanceId"/>
 ```

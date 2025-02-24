@@ -7,10 +7,10 @@
             "node"
         ],
         "paths": {
-            "@cyberrangecz-platform/command-visualizations": [
+            "@crczp/command-visualizations": [
                 "../command-visualizations/src/public_api.ts"
             ],
-            "@cyberrangecz-platform/command-visualizations/*": [
+            "@crczp/command-visualizations/*": [
                 "../command-visualizations/*/src/public_api.ts"
             ]
         }

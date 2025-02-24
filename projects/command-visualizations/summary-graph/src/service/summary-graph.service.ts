@@ -3,14 +3,14 @@ import { SummaryGraphApiService } from '../api/summary-graph-api.service';
 import { Observable } from 'rxjs';
 
 export class Graph {
-  constructor(public graph: string) {}
+    constructor(public graph: string) {}
 }
 
 @Injectable()
 export class SummaryGraphService {
-  constructor(private summaryGraphApiService: SummaryGraphApiService) {}
+    constructor(private summaryGraphApiService: SummaryGraphApiService) {}
 
-  getSummaryGraph(instanceId: number): Observable<Graph> {
-    return this.summaryGraphApiService.getSummaryGraph(instanceId);
-  }
+    getSummaryGraph(instanceId: number): Observable<Graph> {
+        return this.summaryGraphApiService.getSummaryGraph(instanceId);
+    }
 }

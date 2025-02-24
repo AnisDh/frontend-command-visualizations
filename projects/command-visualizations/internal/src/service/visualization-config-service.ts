@@ -6,15 +6,15 @@ import { CommandVisualizationConfig } from '../model/command-visualization-confi
  */
 @Injectable()
 export class VisualizationConfigService {
-  readonly TIMELINE_EXTENSION: string = '';
-  readonly COMMANDS_EXTENSION: string = '/all';
+    readonly TIMELINE_EXTENSION: string = '';
+    readonly COMMANDS_EXTENSION: string = '/all';
 
-  /**
-   * Config provided by client
-   */
-  config: CommandVisualizationConfig;
+    /**
+     * Config provided by client
+     */
+    config: CommandVisualizationConfig;
 
-  constructor(config: CommandVisualizationConfig) {
-    this.config = config;
-  }
+    constructor(config: CommandVisualizationConfig) {
+        this.config = config;
+    }
 }

@@ -5,5 +5,5 @@ Reference graph shows reference solution for training. Its zoomable component wh
 ## Usage
 
 ```angular2html
-<crczp-reference-graph [trainingInstanceId]="trainingInstanceId"></crczp-reference-graph>
+<crczp-reference-graph [trainingInstanceId]="trainingInstanceId"/>
 ```

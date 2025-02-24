@@ -17,22 +17,22 @@
             "dom"
         ],
         "paths": {
-            "@cyberrangecz-platform/command-visualizations/mistake": [
+            "@crczp/command-visualizations/mistake": [
                 "./mistake/src/public_api.ts"
             ],
-            "@cyberrangecz-platform/command-visualizations/reference-graph": [
+            "@crczp/command-visualizations/reference-graph": [
                 "./reference-graph/src/public_api.ts"
             ],
-            "@cyberrangecz-platform/command-visualizations/summary-graph": [
+            "@crczp/command-visualizations/summary-graph": [
                 "./summary-graph/src/public_api.ts"
             ],
-            "@cyberrangecz-platform/command-visualizations/timeline": [
+            "@crczp/command-visualizations/timeline": [
                 "./timeline/src/public_api.ts"
             ],
-            "@cyberrangecz-platform/command-visualizations/trainee-graph": [
+            "@crczp/command-visualizations/trainee-graph": [
                 "./trainee-graph/src/public_api.ts"
             ],
-            "@cyberrangecz-platform/command-visualizations/internal": [
+            "@crczp/command-visualizations/internal": [
                 "./internal/src/public_api.ts"
             ]
         },
