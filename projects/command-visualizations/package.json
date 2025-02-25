@@ -1,6 +1,6 @@
 {
     "name": "@crczp/command-visualizations",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "dependencies": {
         "tslib": "^2.7.0"
     },
@@ -9,5 +9,9 @@
         "@angular/core": "^18.2.13",
         "@angular/material": "^18.2.13"
     },
-    "optionalDependencies": {}
+    "optionalDependencies": {},
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/cyberrangecz/frontend-command-visualizations.git"
+    }
 }
