@@ -1,6 +1,7 @@
 {
     "name": "@crczp/command-visualizations",
     "version": "1.0.0",
+    "license": "MIT",
     "dependencies": {
         "tslib": "^2.7.0"
     },
