@@ -1,13 +1,14 @@
 {
     "name": "@crczp/command-visualizations",
-    "version": "0.0.2",
+    "version": "1.0.0",
     "dependencies": {
         "tslib": "^2.7.0"
     },
     "peerDependencies": {
         "@angular/common": "^18.2.13",
         "@angular/core": "^18.2.13",
-        "@angular/material": "^18.2.13"
+        "@angular/material": "^18.2.13",
+        "@crczp/theme": "^1.0.0"
     },
     "optionalDependencies": {},
     "repository": {
