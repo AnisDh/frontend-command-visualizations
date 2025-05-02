@@ -1,6 +1,7 @@
 import { TrainingRunDTO } from '../dto/training-run-dto';
 import { TrainingRun } from '../../model/training-run';
 import { ParticipantMapper } from './participant-mapper';
+import { TeamMapper } from './team-mapper';
 
 /**
  * @dynamic
@@ -16,6 +17,7 @@ export class TrainingRunMapper {
         result.sandboxInstanceRefId = dto.sandbox_instance_ref_id;
         result.state = dto.state;
         result.participantRef = ParticipantMapper.fromDTO(dto.participant_ref);
+        result.team = dto.coop_run_team ? TeamMapper.fromDTO(dto.coop_run_team) : null;
         return result;
     }
 }

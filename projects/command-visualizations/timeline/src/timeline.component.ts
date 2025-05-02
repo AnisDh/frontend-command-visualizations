@@ -21,7 +21,19 @@ export class TimelineComponent implements OnInit {
     @Input() detectionEventId: number;
     @Input() isForbidden: boolean;
     @Input() isStandalone: boolean;
-    @Input() isAdaptive: boolean;
+    @Input() trainingType: 'linear' | 'coop' | 'adaptive';
+
+    get isAdaptive() {
+        return this.trainingType === 'adaptive';
+    }
+
+    get isCoop() {
+        return this.trainingType === 'coop';
+    }
+
+    get isLinear() {
+        return this.trainingType === 'linear';
+    }
 
     commands$: Observable<Command[]>;
     trainingRuns$: Observable<TrainingRun[]>;

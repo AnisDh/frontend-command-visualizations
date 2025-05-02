@@ -1,18 +1,19 @@
 <div *ngIf="!trainingRunId" class="selection-container">
     <div class="selection-content">
         <mat-form-field appearance="fill">
-            <mat-label>Choose a trainee</mat-label>
+            <mat-label>Select {{isCoop ? 'team':'trainee'}}</mat-label>
             <mat-select [value]="selectedTrainingRun$ | async" (selectionChange)="onTraineeSelect($event)">
                 <mat-option>--</mat-option>
                 <mat-option *ngFor="let trainingRun of trainingRuns$ | async" [value]="trainingRun.id">
                     <div class="resource-info">
-                        <span class="resource-title">{{ trainingRun.participantRef.fullName }}</span>
+                        <span class="resource-title">{{ isCoop ? trainingRun.team.name : trainingRun.participantRef.fullName }}</span>
                         <span class="resource-subtitle"> (Training Run ID: {{ trainingRun.id }})</span>
                     </div>
                 </mat-option>
             </mat-select>
         </mat-form-field>
         <button mat-raised-button
+                class="select-button"
                 color="primary"
                 [disabled]="(selectedTrainingRun$ | async) === null"
                 (click)="onSubmit()">
